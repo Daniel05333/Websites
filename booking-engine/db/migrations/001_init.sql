@@ -22,8 +22,6 @@ CREATE TABLE businesses (
   logo_url      text,
   -- Branding: primaryColor, secondaryColor, radius, font, buttonStyle
   branding      jsonb NOT NULL DEFAULT '{}'::jsonb,
-  -- Origins allowed to embed the widget in an iframe ('*' = everyone)
-  embed_origins text[] NOT NULL DEFAULT ARRAY['*'],
   active        boolean NOT NULL DEFAULT true,
   created_at    timestamptz NOT NULL DEFAULT now(),
   updated_at    timestamptz NOT NULL DEFAULT now()

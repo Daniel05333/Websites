@@ -60,3 +60,17 @@ export function isPgError(err: unknown, code: string, constraint?: string): bool
   const e = err as { code?: string; constraint?: string };
   return e?.code === code && (!constraint || e.constraint === constraint);
 }
+
+/**
+ * Runs independent queries in parallel on the pool, but sequentially on a
+ * single transaction client (a pg client can only run one query at a time).
+ */
+export async function all<T extends readonly (() => Promise<unknown>)[]>(
+  client: Queryable | undefined,
+  fns: T,
+): Promise<{ -readonly [K in keyof T]: Awaited<ReturnType<T[K]>> }> {
+  if (!client) return (await Promise.all(fns.map((f) => f()))) as never;
+  const out: unknown[] = [];
+  for (const f of fns) out.push(await f());
+  return out as never;
+}

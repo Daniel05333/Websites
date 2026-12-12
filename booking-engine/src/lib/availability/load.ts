@@ -1,7 +1,7 @@
 // Loads everything the engine needs from Postgres. Used by the public
 // availability API and, inside the booking transaction, by the final check.
 import { DateTime } from "luxon";
-import { q, type Queryable } from "../db";
+import { all, q, type Queryable } from "../db";
 import type { BusinessRow, ServiceRow, SettingsRow } from "../types";
 import { ACTIVE_BOOKING_SQL } from "../types";
 import type { EngineInput, Exceptions, ResourceInput, RentalRule, ServiceTiming, WeeklyHours } from "./engine";
@@ -66,29 +66,29 @@ export async function loadEngineInput(opts: LoadOptions, client?: Queryable): Pr
   );
   const ids = resourceRows.map((r) => r.id);
 
-  const [hours, exceptions, blocks, busy, businessBusy] = await Promise.all([
-    q<HoursRow>(
+  const [hours, exceptions, blocks, busy, businessBusy] = await all(client, [
+    () => q<HoursRow>(
       `SELECT resource_id, weekday, start_time::text, end_time::text FROM working_hours
         WHERE business_id = $1 AND (resource_id IS NULL OR resource_id = ANY($2::uuid[]))
         ORDER BY start_time`,
       [business.id, ids],
       client,
     ),
-    q<ExceptionRow>(
+    () => q<ExceptionRow>(
       `SELECT resource_id, date, start_time::text, end_time::text FROM schedule_exceptions
         WHERE business_id = $1 AND (resource_id IS NULL OR resource_id = ANY($2::uuid[]))
           AND date BETWEEN $3 AND $4 ORDER BY start_time NULLS FIRST`,
       [business.id, ids, fromDate, toDate],
       client,
     ),
-    q<BlockRow>(
+    () => q<BlockRow>(
       `SELECT resource_id, starts_at, ends_at FROM blocked_periods
         WHERE business_id = $1 AND (resource_id IS NULL OR resource_id = ANY($2::uuid[]))
           AND tstzrange(starts_at, ends_at) && tstzrange($3, $4)`,
       [business.id, ids, from, to],
       client,
     ),
-    q<BusyRow>(
+    () => q<BusyRow>(
       `SELECT b.resource_id, b.block_start, b.block_end, b.starts_at, b.ends_at FROM bookings b
         WHERE b.business_id = $1 AND b.resource_id = ANY($2::uuid[]) AND ${ACTIVE_BOOKING_SQL}
           AND tstzrange(b.block_start, b.block_end) && tstzrange($3, $4)
@@ -96,7 +96,7 @@ export async function loadEngineInput(opts: LoadOptions, client?: Queryable): Pr
       [business.id, ids, from, to, opts.excludeBookingId ?? null],
       client,
     ),
-    settings.max_simultaneous
+    () => settings.max_simultaneous
       ? q<BusyRow>(
           `SELECT b.resource_id, b.block_start, b.block_end, b.starts_at, b.ends_at FROM bookings b
             WHERE b.business_id = $1 AND ${ACTIVE_BOOKING_SQL}
@@ -106,7 +106,7 @@ export async function loadEngineInput(opts: LoadOptions, client?: Queryable): Pr
           client,
         )
       : Promise.resolve([] as BusyRow[]),
-  ]);
+  ] as const);
 
   const resources: ResourceInput[] = resourceRows.map((r) => ({
     id: r.id,

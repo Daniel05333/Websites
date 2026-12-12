@@ -2,7 +2,7 @@ import { one, q, type Queryable } from "../db";
 import type { BusinessRow, ResourceRow, ServiceRow, SettingsRow } from "../types";
 
 const BUSINESS_COLS =
-  "id, slug, name, timezone, currency, locale, email, phone, address, logo_url, branding, embed_origins, active";
+  "id, slug, name, timezone, currency, locale, email, phone, address, logo_url, branding, active";
 
 export function getBusinessBySlug(slug: string, client?: Queryable) {
   return one<BusinessRow>(`SELECT ${BUSINESS_COLS} FROM businesses WHERE slug = $1 AND active`, [slug], client);

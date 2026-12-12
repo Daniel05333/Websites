@@ -178,7 +178,12 @@ export function calendarForRange(
       out[date] = "closed";
       continue;
     }
-    out[date] = slotsForDate(input, date, timing).length > 0 ? "available" : "full";
+    if (slotsForDate(input, date, timing).length > 0) out[date] = "available";
+    else {
+      // "full" only when bookings took the time; otherwise there is simply no bookable time left
+      const empty: EngineInput = { ...input, businessBusy: [], resources: input.resources.map((r) => ({ ...r, busy: [] })) };
+      out[date] = slotsForDate(empty, date, timing).length > 0 ? "full" : "unavailable";
+    }
   }
   return out;
 }

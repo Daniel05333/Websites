@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bk-primary: #18181b;
+  --bk-primary-fg: #ffffff;
+  --bk-secondary: #f4f4f5;
+  --bk-secondary-fg: #111111;
+  --bk-radius: 12px;
+  --bk-btn-radius: 12px;
+  --bk-font: "Inter", "Inter var";
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--bk-primary);
+  --color-brand-fg: var(--bk-primary-fg);
+  --color-brand-soft: color-mix(in oklab, var(--bk-primary) 9%, white);
+  --color-brand-ring: color-mix(in oklab, var(--bk-primary) 35%, white);
+  --color-accent: var(--bk-secondary);
+  --color-accent-fg: var(--bk-secondary-fg);
+  --radius-brand: var(--bk-radius);
+  --radius-btn: var(--bk-btn-radius);
+  --font-sans: var(--bk-font), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-zinc-50 text-zinc-900 font-sans;
 }
+
+:focus-visible {
+  outline: 2px solid var(--bk-primary);
+  outline-offset: 2px;
+}
+
+@keyframes bk-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.bk-in { animation: bk-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Admin calendar grid lines */
+.cal-hours { background-image: linear-gradient(to bottom, rgb(228 228 231) 1px, transparent 1px); }

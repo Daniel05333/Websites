@@ -26,7 +26,6 @@ export interface BusinessRow {
   address: string | null;
   logo_url: string | null;
   branding: Branding;
-  embed_origins: string[];
   active: boolean;
 }
 

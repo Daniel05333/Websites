@@ -140,6 +140,11 @@ describe("appointment availability", () => {
     expect(cal["2026-03-06"]).toBe("unavailable");
   });
 
+  it("a day without bookable time left (notice) is unavailable, not 'fully booked'", () => {
+    const inp = input({ now: at("2026-03-02", "17:40"), settings: { slotIntervalMinutes: 30, minNoticeMinutes: 60, maxAdvanceDays: 60, maxSimultaneous: null } });
+    expect(calendarForRange(inp, "2026-03-02", "2026-03-02", haircut)["2026-03-02"]).toBe("unavailable");
+  });
+
   it("fully booked day is reported as full", () => {
     const busy = [{ start: at("2026-03-02", "09:00"), end: at("2026-03-02", "18:00") }];
     const inp = input({ resources: [resource("a", { busy })] });
