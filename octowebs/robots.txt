@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /beheer.php
+Disallow: /aanvraag-opslaan.php
+Disallow: /beheer-lib.php
+Disallow: /octowebs-data/
+
+Sitemap: https://octowebs.nl/sitemap.xml
