@@ -61,3 +61,23 @@ describe("authentication & authorization", () => {
     await expect(rateLimit("test:key", 3, 60)).rejects.toThrow(/Too many/);
   });
 });
+
+describe("client IP for rate limiting", () => {
+  it("uses the address appended by the trusted proxy, not the forgeable left part", async () => {
+    const { clientIpFromHeaders } = await import("@/lib/ip");
+    const { resetEnvCache } = await import("@/lib/env");
+    const h = (v: Record<string, string>) => new Headers(v);
+    process.env.TRUSTED_PROXY_HOPS = "1";
+    resetEnvCache();
+    expect(clientIpFromHeaders(h({ "x-forwarded-for": "6.6.6.6, 203.0.113.7" }))).toBe("203.0.113.7");
+    expect(clientIpFromHeaders(h({ "x-forwarded-for": "203.0.113.7" }))).toBe("203.0.113.7");
+    process.env.TRUSTED_PROXY_HOPS = "2";
+    resetEnvCache();
+    expect(clientIpFromHeaders(h({ "x-forwarded-for": "6.6.6.6, 198.51.100.1, 10.0.0.2" }))).toBe("198.51.100.1");
+    process.env.TRUSTED_PROXY_HOPS = "0";
+    resetEnvCache();
+    expect(clientIpFromHeaders(h({ "x-forwarded-for": "6.6.6.6", "x-real-ip": "6.6.6.6" }))).toBe("unknown");
+    delete process.env.TRUSTED_PROXY_HOPS;
+    resetEnvCache();
+  });
+});

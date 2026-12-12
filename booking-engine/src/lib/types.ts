@@ -129,6 +129,19 @@ export interface CustomerRow {
   phone: string;
 }
 
+export interface Member {
+  userId: string;
+  name: string;
+  email: string;
+  businessId: string;
+  businessName: string;
+  businessSlug: string;
+  role: Role;
+  /** For staff: the employee resource they are linked to. */
+  resourceId: string | null;
+  isPlatformAdmin: boolean;
+}
+
 /** SQL predicate: booking currently occupies its slot (alias b). */
 export const ACTIVE_BOOKING_SQL =
   "(b.status = 'confirmed' OR (b.status = 'pending' AND (b.hold_expires_at IS NULL OR b.hold_expires_at > now())))";

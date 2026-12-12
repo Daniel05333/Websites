@@ -35,7 +35,8 @@ const toRange = (s: Date, e: Date): Range => ({ start: s.getTime(), end: e.getTi
 export interface LoadOptions {
   business: BusinessRow;
   settings: SettingsRow;
-  serviceId: string;
+  /** Only resources that perform this service; null = all active resources (admin calendar). */
+  serviceId: string | null;
   /** Restrict to one resource (customer picked a specific employee / unit). */
   resourceId?: string | null;
   /** Local date range to cover (inclusive). */
@@ -57,8 +58,8 @@ export async function loadEngineInput(opts: LoadOptions, client?: Queryable): Pr
 
   const resourceRows = await q<{ id: string; custom_hours: boolean }>(
     `SELECT r.id, r.custom_hours FROM resources r
-       JOIN service_resources sr ON sr.resource_id = r.id AND sr.service_id = $2
       WHERE r.business_id = $1 AND r.active AND r.deleted_at IS NULL
+        AND ($2::uuid IS NULL OR EXISTS (SELECT 1 FROM service_resources sr WHERE sr.resource_id = r.id AND sr.service_id = $2::uuid))
         AND ($3::uuid IS NULL OR r.id = $3::uuid)
       ORDER BY r.sort_order, r.name`,
     [business.id, opts.serviceId, opts.resourceId ?? null],

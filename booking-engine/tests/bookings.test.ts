@@ -215,7 +215,7 @@ describe("rentals", () => {
     const shop = await rentalShop();
     const make = (pickup: string, ret: string, n: number) =>
       createBooking({ businessId: shop.businessId, serviceId: shop.service, rental: { pickupDate: pickup, returnDate: ret }, customer: customer(n), source: "online", actor: { type: "customer" } });
-    const results = await Promise.allSettled([make(day(3), day(6), 1), make(day(5), day(8), 2), make(day(4), day(5), 3)]);
+    const results = await Promise.allSettled([make(day(3), day(6), 1), make(day(5), day(8), 2), make(day(4), day(7), 3)]);
     expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
     const winner = (results.find((r) => r.status === "fulfilled") as PromiseFulfilledResult<Awaited<ReturnType<typeof make>>>).value;
     expect(winner.booking.rental_units).toBeGreaterThan(0);

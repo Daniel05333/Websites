@@ -7,27 +7,16 @@ import { isProduction } from "../env";
 import { rateLimit, RateLimitError } from "../rate-limit";
 import { audit } from "../audit";
 import { forbidden } from "../errors";
-import type { Role } from "../types";
+import type { Member, Role } from "../types";
+import { clientIpFromHeaders } from "../ip";
 
 export const SESSION_COOKIE = "bk_session";
 const SESSION_DAYS = 14;
 
-export interface Member {
-  userId: string;
-  name: string;
-  email: string;
-  businessId: string;
-  businessName: string;
-  businessSlug: string;
-  role: Role;
-  /** For staff: the employee resource they are linked to. */
-  resourceId: string | null;
-  isPlatformAdmin: boolean;
-}
+export type { Member };
 
 export async function clientIp(): Promise<string> {
-  const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  return clientIpFromHeaders(await headers());
 }
 
 export type LoginResult = { ok: true } | { ok: false; error: string };

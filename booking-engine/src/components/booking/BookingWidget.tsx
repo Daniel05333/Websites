@@ -81,23 +81,40 @@ export function BookingWidget({ config, compact = false, embedded = false, frame
     const ro = new ResizeObserver(post);
     ro.observe(document.body);
     post();
-    return () => ro.disconnect();
+    // Escape inside the iframe closes the host page's popup (key events don't cross frames)
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && window.parent.postMessage({ type: "bk:close", frame: frameId }, "*");
+    document.addEventListener("keydown", onKey);
+    return () => {
+      ro.disconnect();
+      document.removeEventListener("keydown", onKey);
+    };
   }, [embedded, frameId]);
 
+  // Move focus to the new step's title for screen readers, but never on first load:
+  // an embedded widget must not steal focus from the host page.
+  const firstStep = useRef(true);
   useEffect(() => {
+    if (firstStep.current) {
+      firstStep.current = false;
+      return;
+    }
     rootRef.current?.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: compact });
   }, [step, compact]);
 
   // ── month availability ──
+  const monthRequest = useRef(0);
   const loadMonth = useCallback(async () => {
     if (!service) return;
+    const req = ++monthRequest.current;
     setDays(null);
     const { from, to } = monthBounds(month);
     const qs = new URLSearchParams({ service: service.id, from, to, ...(resourceId ? { resource: resourceId } : {}) });
     try {
       const r = await api<{ days: Record<string, DayStatus> }>(`${base}/calendar?${qs}`);
+      if (req !== monthRequest.current) return;
       setDays(r.days);
     } catch {
+      if (req !== monthRequest.current) return;
       setDays({});
       setNotice(t.genericError);
     }
@@ -108,12 +125,16 @@ export function BookingWidget({ config, compact = false, embedded = false, frame
   }, [step, loadMonth]);
 
   // ── slots for the chosen day (appointments + hourly rentals), live-refreshed ──
+  const slotRequest = useRef(0);
   const loadSlots = useCallback(async (silent = false) => {
     if (!service || !date || dayRental) return;
+    // only the latest request may update the list (fast date clicks, polling)
+    const req = ++slotRequest.current;
     if (!silent) setSlots(null);
     const qs = new URLSearchParams({ service: service.id, date, ...(resourceId ? { resource: resourceId } : {}), ...(isRental ? { hours: String(hours) } : {}) });
     try {
       const r = await api<{ slots: SlotDto[] }>(`${base}/slots?${qs}`);
+      if (req !== slotRequest.current) return;
       setSlots(r.slots);
       setSlot((current) => {
         if (current && !r.slots.some((s) => s.start === current.start)) {
@@ -123,7 +144,7 @@ export function BookingWidget({ config, compact = false, embedded = false, frame
         return current ? r.slots.find((s) => s.start === current.start) ?? null : null;
       });
     } catch {
-      if (!silent) setSlots([]);
+      if (!silent && req === slotRequest.current) setSlots([]);
     }
   }, [service, date, resourceId, base, dayRental, isRental, hours, t.slotTaken]);
 

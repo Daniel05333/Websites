@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { AppError } from "./errors";
 import { RateLimitError, rateLimit } from "./rate-limit";
+import { clientIpFromHeaders } from "./ip";
 
 export function json(data: unknown, init: ResponseInit = {}) {
   return NextResponse.json(data, { ...init, headers: { "Cache-Control": "no-store", ...(init.headers ?? {}) } });
@@ -32,7 +33,7 @@ export function handler<A extends unknown[]>(fn: (...args: A) => Promise<Respons
 }
 
 export function ipOf(req: Request) {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
+  return clientIpFromHeaders(req.headers);
 }
 
 export async function limitByIp(req: Request, bucket: string, limit: number, windowSeconds: number) {

@@ -11,6 +11,8 @@ const schema = z.object({
   // "resend" (default when a key is set) or "log" for local development
   EMAIL_PROVIDER: z.enum(["resend", "log"]).optional(),
   CRON_SECRET: z.string().optional(),
+  // Number of reverse proxies in front of the app that append to X-Forwarded-For (0 = none, trust no header).
+  TRUSTED_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(1),
   NODE_ENV: z.string().default("development"),
 });
 
