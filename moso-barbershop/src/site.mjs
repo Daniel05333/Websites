@@ -34,9 +34,11 @@ export const site = {
 
   // Bio: "Met & zonder afspraak".
   walkIn: true,
-  // Aanvraagformulier. Zonder endpoint wordt er niets verstuurd: de bezoeker belt of
+  // Aanvraagformulier. Zonder endpoint of sleutel wordt er niets verstuurd: de bezoeker belt of
   // stuurt het klaargezette bericht zelf. Met endpoint wordt het als JSON gePOST.
-  form: { endpoint: null },
+  // web3formsKey: gratis sleutel van web3forms.com (gekoppeld aan het e-mailadres van de zaak);
+  // dan komt elke aanvraag als e-mail binnen. De sleutel mag openbaar zijn.
+  form: { endpoint: null, web3formsKey: null },
   booking: { url: null }, // online agenda (Salonized, Treatwell…) — dan gaan alle knoppen daarheen
 
   // Openingstijden (highlight "Opening T", 29 juni 2026). 0 = zondag.

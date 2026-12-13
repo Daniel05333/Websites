@@ -22,6 +22,7 @@ Livegang: vul de todo's in → `draft: false` → `npm test` → upload `public/
 - **Afspraken:** er is geen online agenda en geen formulier-backend. Het formulier valideert (o.a. gesloten op zondag, voorkeurstijden binnen de openingstijden) en zet de aanvraag klaar: bellen, bericht kopiëren of Instagram-DM. Er wordt nooit een afspraak "bevestigd".
   - `booking.url` → alle afspraakknoppen gaan naar de online agenda (Salonized, Treatwell…).
   - `form.endpoint` → het formulier POST JSON en toont alleen bij HTTP 2xx een ontvangstbevestiging.
+  - `form.web3formsKey` → elke aanvraag komt als e-mail binnen. Maak gratis een sleutel op [web3forms.com](https://web3forms.com) met het e-mailadres van de zaak, zet hem hier, `npm run build`, upload `public/`. De sleutel mag openbaar zijn. Een bevestiging verschijnt alleen als Web3Forms meldt dat het bericht is afgeleverd.
   - `contact.whatsapp` → extra WhatsApp-knop (alleen invullen als het nummer WhatsApp gebruikt).
 - **Open/gesloten:** wordt in de browser berekend uit `hours` (Nederlandse tijd). Feestdagen kent de site niet; dat staat erbij vermeld.
 - **Duur per dienst** staat niet op de prijslijst en is als placeholder gemarkeerd.

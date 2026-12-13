@@ -2,6 +2,9 @@
 import { mkdir, rm, cp, writeFile } from 'node:fs/promises';
 import { site, isTodo } from './src/site.mjs';
 
+// With a Web3Forms key every request is emailed to the shop; otherwise an optional own endpoint.
+const formEndpoint = site.form.web3formsKey ? 'https://api.web3forms.com/submit' : site.form.endpoint;
+
 const OUT = new URL('./public/', import.meta.url).pathname;
 
 // ── helpers ────────────────────────────────────────────────────────────────
@@ -307,7 +310,7 @@ const booking = () => {
     </div>
   </div>
   <div class="booking__card reveal">
-    <form class="form" data-form novalidate data-endpoint="${esc(site.form.endpoint ?? '')}" data-phone="${esc(c.phone)}" data-tel="${esc(c.phoneHref)}" data-dm="${esc(c.dm)}" data-whatsapp="${esc(c.whatsapp ?? '')}"
+    <form class="form" data-form novalidate data-endpoint="${esc(formEndpoint ?? '')}" data-key="${esc(site.form.web3formsKey ?? '')}" data-shop="${esc(site.name ?? '')}" data-phone="${esc(c.phone)}" data-tel="${esc(c.phoneHref)}" data-dm="${esc(c.dm)}" data-whatsapp="${esc(c.whatsapp ?? '')}"
       data-hours='${JSON.stringify(Object.fromEntries(site.hours.map((h) => [h.d, h.open])))}'>
       <div class="form__summary" data-summary tabindex="-1" hidden></div>
       <fieldset class="field" data-field="dienst">
@@ -362,8 +365,8 @@ const privacy = page(
   <h2>Wat deze website doet</h2>
   <ul>
     <li>Deze website plaatst geen cookies en gebruikt geen analytics-, advertentie- of trackingscripts. Lettertypen, scripts en foto's komen van deze website zelf.</li>
-    <li>${site.form.endpoint
-      ? 'Vul je het aanvraagformulier in, dan worden je naam, telefoonnummer en wensen naar de zaak gestuurd om je afspraak in te plannen.'
+    <li>${formEndpoint
+      ? `Vul je het aanvraagformulier in, dan worden je naam, telefoonnummer en wensen naar de zaak gestuurd om je afspraak in te plannen${site.form.web3formsKey ? ' (via de e-maildienst Web3Forms, die het bericht doorstuurt naar de zaak)' : ''}.`
       : 'Het aanvraagformulier verstuurt zelf niets. Het zet je aanvraag klaar; jij belt of stuurt het bericht zelf.'}</li>
     <li>Links naar Instagram en Google Maps openen die diensten; daar geldt hun eigen privacyverklaring.</li>
   </ul>

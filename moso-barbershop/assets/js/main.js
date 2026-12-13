@@ -364,8 +364,20 @@
     if (!form.dataset.endpoint) return show(handoff(toText(d)));
     submit.setAttribute('aria-busy', 'true'); $('span', submit).textContent = 'Bezig met versturen…';
     try {
-      const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
+      const key = form.dataset.key;
+      // Web3Forms mails every field: send readable Dutch labels plus the full message.
+      const body = key ? {
+        access_key: key,
+        subject: `Afspraakaanvraag: ${d.naam} – ${d.dienst}`,
+        from_name: `Website ${form.dataset.shop}`,
+        Dienst: `${d.dienst}${d.extra.length ? ` + ${d.extra.join(', ')}` : ''} (${d.totaal})`,
+        Wanneer: `${longDate(d.datum)}${d.tijd ? ` rond ${d.tijd}` : ''}`,
+        Naam: d.naam, Telefoon: d.telefoon, Opmerking: d.bericht || '—',
+      } : d;
+      const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      // Web3Forms reports delivery in the body; only a confirmed success counts as sent.
+      if (key && (await res.json().catch(() => ({}))).success !== true) throw new Error('not delivered');
       form.reset(); fillTimes(); total(); tried = false;
       show(`<p class="eyebrow"><span>Aanvraag verstuurd</span></p><h3>Top, <span class="chrome">${esc(d.naam.split(' ')[0])}.</span></h3><p class="body">Je aanvraag is aangekomen. De zaak neemt contact met je op om je afspraak te bevestigen; tot die tijd staat er nog niets vast.</p><button type="button" class="form__back" data-back>Nog een aanvraag doen</button>`);
     } catch { show(handoff(toText(d), true)); }

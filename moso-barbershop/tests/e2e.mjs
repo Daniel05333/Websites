@@ -213,6 +213,33 @@ console.log('Inhoud en SEO');
     const t = await page.textContent('[data-result]');
     if (!t.includes('Versturen mislukt') || t.includes('Top,')) throw new Error(t.slice(0, 100));
   });
+  const fillForm = async () => {
+    await page.click('[data-back]').catch(() => {});
+    await page.locator('label.opt:has([value=knippen])').click();
+    await page.fill('#f-datum', nextDay(2)); await page.dispatchEvent('#f-datum', 'change');
+    await page.fill('#f-naam', 'Test Klant'); await page.fill('#f-tel', '0612345678');
+  };
+  await check('Web3Forms: sleutel en leesbare velden verstuurd, bevestiging pas bij success', async () => {
+    let body = null;
+    await page.route('**/web3forms-test', async (r) => { body = r.request().postDataJSON(); await r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }); });
+    await page.$eval('[data-form]', (f) => { f.dataset.endpoint = '/web3forms-test'; f.dataset.key = 'test-key'; });
+    await fillForm();
+    await page.click('[data-submit]');
+    await page.waitForSelector('[data-result]:not([hidden])');
+    if (!body || body.access_key !== 'test-key' || body.Naam !== 'Test Klant' || !body.Dienst.startsWith('Haar knippen') || !body.subject.includes('Test Klant')) throw new Error(JSON.stringify(body));
+    const t = await page.textContent('[data-result]');
+    if (!t.includes('aangekomen')) throw new Error(t.slice(0, 120));
+  });
+  await check('Web3Forms: 200 zonder success telt niet als verstuurd', async () => {
+    await page.unroute('**/web3forms-test');
+    await page.route('**/web3forms-test', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":false,"message":"Invalid access key"}' }));
+    await fillForm();
+    await page.click('[data-submit]');
+    await page.waitForSelector('[data-result]:not([hidden])');
+    const t = await page.textContent('[data-result]');
+    if (!t.includes('Versturen mislukt')) throw new Error(t.slice(0, 100));
+    await page.$eval('[data-form]', (f) => { f.dataset.endpoint = ''; f.dataset.key = ''; });
+  });
   await ctx.close();
 }
 
