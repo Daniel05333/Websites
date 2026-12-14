@@ -4,9 +4,9 @@
 if (count(get_included_files()) === 1) { http_response_code(404); exit; }
 
 /* ── Instellingen ─────────────────────────────────────────────── */
-// Optioneel: je e-mailadres voor meldingen. Makkelijker: vul het in op beheer.php → Agenda.
-// Laat leeg ('') als je alleen de beheerpagina wilt gebruiken.
-const OW_MELDING_EMAIL = '';
+// Hier komen de meldingen van geplande gesprekken en aanvragen binnen.
+// Je kunt het ook wijzigen op beheer.php → Agenda.
+const OW_MELDING_EMAIL = 'octowebsnl@gmail.com';
 
 // Je inlogcode, versleuteld opgeslagen (niet de code zelf). Wijzig je code via beheer.php → Code wijzigen.
 const OW_CODE_HASH = '$2y$10$NZY9fK8Rsr..V48kB.muvuU1JVXyXJVtSNjq/wfozxuBNLCWT8mzq';
@@ -85,7 +85,7 @@ function ow_agenda(): array {
         'vooraf' => 12,      // minimaal zoveel uur van tevoren boeken
         'vooruit' => 21,     // zoveel dagen vooruit te boeken
         'vrij' => [],        // geblokkeerde datums (Y-m-d)
-        'email' => '',       // hier krijg je de meldingen
+        'email' => OW_MELDING_EMAIL,  // hier krijg je de meldingen
     ];
     $c = ow_read(OW_AGENDA, []);
     $c = array_replace($std, $c);
