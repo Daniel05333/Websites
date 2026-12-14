@@ -52,13 +52,13 @@ if ($teVaak === true) antwoord(429, ['ok' => false, 'fout' => 'Te veel aanvragen
 $ok = ow_update(OW_LEADS, function (&$d) use ($lead) { array_unshift($d, $lead); return true; }, []);
 if ($ok !== true) antwoord(500, ['ok' => false, 'fout' => 'Opslaan mislukt']);
 
-if (OW_MELDING_EMAIL !== '') {
+if (ow_melding_email() !== '') {
     $tekst = "Nieuwe aanvraag voor een gratis concept\n\n"
         . "Bedrijf: {$lead['bedrijf']}" . ($lead['plaats'] ? " ({$lead['plaats']})" : '') . "\n"
         . "Naam: {$lead['naam']}\nTelefoon: {$lead['tel']}\nE-mail: {$lead['email']}\n"
         . "Branche: {$lead['branche']}\nSituatie: {$lead['probleem']}\nDoel: " . implode(', ', $lead['doelen']) . "\n"
         . "Starten: {$lead['start']}\nBudget: {$lead['budget']}\nContact via: {$lead['contact']}\n";
-    @mail(OW_MELDING_EMAIL, '=?UTF-8?B?' . base64_encode('Nieuwe aanvraag: ' . $lead['bedrijf']) . '?=', $tekst, "Content-Type: text/plain; charset=UTF-8");
+    ow_mail(ow_melding_email(), 'Nieuwe aanvraag: ' . $lead['bedrijf'], $tekst, $lead['email']);
 }
 
 antwoord(200, ['ok' => true]);

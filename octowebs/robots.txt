@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /beheer.php
 Disallow: /aanvraag-opslaan.php
+Disallow: /afspraak.php
 Disallow: /beheer-lib.php
 Disallow: /octowebs-data/
 
