@@ -1597,6 +1597,26 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
 @keyframes wa-ping{70%,100%{box-shadow:0 0 0 14px rgba(var(--i-rgb,82,184,239),0)}}
 @media (prefers-reduced-motion:reduce){.wa-fab::after{animation:none}}
 </style>
+<style id="hero-o">
+.hero-g{align-items:center}
+.hero h1.hv-h1{max-width:none}
+.hero h1.hv-h1 .it{display:block;white-space:normal;min-height:0}
+@media (min-width:961px){html body .hero .hero-g h1.hv-h1{font-size:clamp(2.4rem,3.6vw,3.7rem)!important;line-height:1.04}}
+.oc{position:relative;aspect-ratio:1/.86;width:100%;max-width:620px;margin:0 auto;isolation:isolate;touch-action:pan-y}
+.oc::before{content:"";position:absolute;inset:4% 2% 10%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--i-rgb),.6),rgba(var(--i-rgb),.14) 62%,transparent)}
+.oc::after{content:"";position:absolute;inset:8% 10% 12%;z-index:-1;border-radius:50%;border:1px dashed rgba(29,143,216,.22);animation:oc-turn 60s linear infinite}
+@keyframes oc-turn{to{transform:rotate(360deg)}}
+#octo{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.oc-tags{position:absolute;inset:0;pointer-events:none}
+.oct{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px var(--line),0 12px 26px -14px rgba(20,70,120,.5);font:700 12.5px/1 var(--f-sans);color:var(--ink-2);white-space:nowrap;will-change:transform,opacity;transition:box-shadow .4s,color .4s}
+.oct::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line-2);transition:background .4s,box-shadow .4s}
+.oct.on{color:var(--ink);box-shadow:0 0 0 1.5px var(--i4),0 16px 30px -12px rgba(29,143,216,.7),0 0 30px -6px rgba(var(--i-rgb),.9)}
+.oct.on::before{background:var(--i4);box-shadow:0 0 0 4px rgba(29,143,216,.2),0 0 12px #52b8ef}
+.oc-cap{position:absolute;left:50%;bottom:0;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px var(--line),0 14px 30px -16px rgba(20,70,120,.5);font:600 13px/1 var(--f-sans);color:var(--ink-2);white-space:nowrap}
+.oc-cap i{width:7px;height:7px;border-radius:50%;background:var(--i4);box-shadow:0 0 0 4px rgba(29,143,216,.18)}
+@media (max-width:960px){.oc{max-width:520px;margin-top:6px}}
+@media (max-width:560px){.oct{font-size:11px;padding:5px 9px 5px 7px;gap:5px}.oct::before{width:6px;height:6px}.oc-cap{font-size:12px}}
+</style>
 </head>
 <body>
 <header class="nav" id="top">
@@ -1628,18 +1648,19 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
     <div class="wrap">
       <div class="hero-g">
         <div>
-          <span class="eyebrow pin">Websites · Optimalisatie · Google SEO</span>
-          <h1><span class="ln">OctoWebs,</span><span class="it" id="rot" aria-live="polite">bouw mijn website.</span></h1>
-          <p class="lead">We bouwen een nieuwe website of optimaliseren je huidige, zodat je meer klanten, boekingen en reserveringen krijgt. Je ziet eerst gratis een concept. Stuur ons een bericht en we bespreken wat je nodig hebt.</p>
+          <span class="eyebrow pin">Webdesign · Google · Online groei</span>
+          <h1 class="hv-h1"><span class="ln">Websites die</span><span class="it">klanten opleveren.</span></h1>
+          <p class="lead">OctoWebs ontwerpt en bouwt websites voor ondernemers. Mooi, doordacht en gemaakt om gevonden te worden, zodat er meer klanten, boekingen en reserveringen binnenkomen. Je ziet eerst gratis een concept.</p>
           <div class="ctas">
-            <a class="btn btn-p" href="https://wa.me/31648377004?text=Hoi%20OctoWebs%21%20Ik%20heb%20interesse%20in%20een%20gratis%20conceptwebsite." target="_blank" rel="noopener">Stuur bericht</a>
-            <a class="btn btn-w" href="#video"><span class="tri"></span>Bekijk de video</a>
+            <a class="btn btn-p" href="aanvraag.html">Gratis concept aanvragen</a>
+            <a class="btn btn-w" href="werk.html">Bekijk ons werk</a>
           </div>
           <div class="checks"><span>Gratis conceptwebsite</span><span>Vaste opleverdatum</span><span>Geen maandelijkse kosten</span></div>
         </div>
-        <div class="art" aria-hidden="true">
-          <canvas id="dots"></canvas>
-          <div class="toast" id="toast"><span class="t1">OctoWebs <b id="tRole">als je webbouwer</b><small>VOORBEELD</small></span><span class="t2" id="tMsg">Je gratis concept staat klaar om te bekijken.</span></div>
+        <div class="oc" aria-label="Een octopus van licht: acht armen, alles wat OctoWebs voor je doet">
+          <canvas id="octo" aria-hidden="true"></canvas>
+          <div class="oc-tags" aria-hidden="true"><span class="oct">Websites</span><span class="oct">Google</span><span class="oct">Social media</span><span class="oct">Branding</span><span class="oct">Foto & video</span><span class="oct">Systemen</span><span class="oct">Consultancy</span><span class="oct">Onderhoud</span></div>
+          <span class="oc-cap"><i></i>Acht armen, één team</span>
         </div>
       </div>
 
@@ -1784,21 +1805,6 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
           <h3>Eén aanspreekpunt</h3>
           <p>Direct contact via WhatsApp of telefoon. Geen tickets en geen wachtrij.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KAART -->
-  <section class="flat">
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow">Hoe alles samenkomt</span>
-        <h2>Acht armen. <span class="it">Eén doel: klanten naar jou.</span></h2>
-        <p class="lead">Een octopus doet alles tegelijk, en wij ook. Je website, Google, je Bedrijfsprofiel, WhatsApp en je agenda trekken samen klanten naar jouw zaak.</p>
-      </div>
-      <div class="graph" id="graph">
-        <svg viewBox="0 0 640 410" id="gsvg" role="img" aria-label="Animatie: een octopus trekt met zijn armen klanten via al je kanalen naar jouw zaak"></svg>
-        <div class="gfoot"><span class="live">Klanten aangetrokken in deze animatie: <b id="gcount">0</b></span><span class="ginfo" id="ginfo">Beweeg over een arm om te zien wat hij doet.</span></div>
       </div>
     </div>
   </section>
@@ -2021,80 +2027,6 @@ readColors();
 /* tools-rij dubbel voor naadloze loop */
 const mq = $("#marq"); mq.innerHTML += mq.innerHTML;
 [...mq.children].slice(mq.children.length / 2).forEach(li => li.setAttribute("aria-hidden", "true"));
-
-/* ── hero: wisselende regel + deeltjes die van vorm veranderen ── */
-const ROLES = [
-  { p: "bouw mijn website.", r: "als je webbouwer", m: "Je gratis concept staat klaar om te bekijken." },
-  { p: "zet me in Google.", r: "als je SEO-specialist", m: "Je pagina's zijn ingericht om gevonden te worden." },
-  { p: "zet me op de kaart.", r: "voor je Bedrijfsprofiel", m: "Je profiel staat op de kaart, met openingstijden en foto's." },
-  { p: "bouw mijn webshop.", r: "als je webshopbouwer", m: "Je shop accepteert betalingen met iDEAL." },
-  { p: "verbeter mijn site.", r: "voor je huidige website", m: "Duidelijkere teksten, betere knoppen, meer aanvragen." },
-];
-const S = 200;
-const shapes = [
-  g => { g.beginPath(); g.roundRect(22, 40, 156, 120, 14); g.stroke(); g.beginPath(); g.moveTo(22, 70); g.lineTo(178, 70); g.stroke();
-         [38, 52, 66].forEach(x => { g.beginPath(); g.arc(x, 55, 3.5, 0, 7); g.fill(); }); g.fillRect(40, 88, 70, 12); g.fillRect(40, 110, 50, 8); g.beginPath(); g.roundRect(40, 128, 46, 16, 8); g.fill(); g.beginPath(); g.roundRect(120, 86, 42, 58, 6); g.stroke(); },
-  g => { g.beginPath(); g.arc(86, 86, 50, 0, 7); g.stroke(); g.lineWidth = 16; g.beginPath(); g.moveTo(124, 124); g.lineTo(166, 166); g.stroke(); },
-  g => { g.beginPath(); g.moveTo(100, 182); g.bezierCurveTo(70, 140, 46, 112, 46, 80); g.arc(100, 80, 54, Math.PI, 0); g.bezierCurveTo(154, 112, 130, 140, 100, 182); g.stroke(); g.beginPath(); g.arc(100, 80, 18, 0, 7); g.stroke(); },
-  g => { g.beginPath(); g.roundRect(40, 72, 120, 104, 14); g.stroke(); g.beginPath(); g.arc(100, 72, 30, Math.PI, 0); g.stroke(); g.beginPath(); g.arc(80, 100, 4, 0, 7); g.arc(120, 100, 4, 0, 7); g.fill(); },
-  g => { g.beginPath(); g.moveTo(30, 160); g.lineTo(78, 112); g.lineTo(108, 136); g.lineTo(168, 62); g.stroke(); g.beginPath(); g.moveTo(132, 60); g.lineTo(170, 60); g.lineTo(170, 98); g.stroke(); },
-];
-const N = innerWidth < 700 ? 1100 : 1700;
-const sample = draw => {
-  const c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d");
-  g.lineWidth = 11; g.lineJoin = g.lineCap = "round"; g.strokeStyle = g.fillStyle = "#000"; draw(g);
-  const d = g.getImageData(0, 0, S, S).data, pts = [];
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (d[(y * S + x) * 4 + 3] > 128) pts.push([x, y]);
-  const out = new Float32Array(N * 2);
-  for (let i = 0; i < N; i++) { const p = pts[(Math.random() * pts.length) | 0]; out[i * 2] = p[0] + Math.random() - .5; out[i * 2 + 1] = p[1] + Math.random() - .5; }
-  return out;
-};
-const targets = shapes.map(sample);
-const cv = $("#dots"), cx = cv.getContext("2d");
-const P = new Float32Array(N * 2), seed = new Float32Array(N), size = new Float32Array(N);
-for (let i = 0; i < N; i++) { P[i * 2] = targets[0][i * 2]; P[i * 2 + 1] = targets[0][i * 2 + 1]; seed[i] = Math.random() * 6.283; size[i] = .6 + Math.random() * .9; }
-let shape = 0, W = 0, H = 0, dpr = 1;
-const fit = () => { dpr = Math.min(devicePixelRatio || 1, 2); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
-fit(); addEventListener("resize", fit);
-let mxp = -999, myp = -999;
-cv.parentElement.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mxp = e.clientX - r.left; myp = e.clientY - r.top; });
-cv.parentElement.addEventListener("pointerleave", () => { mxp = myp = -999; });
-let heroVis = true;
-new IntersectionObserver(es => { heroVis = es[0].isIntersecting; }).observe(cv);
-const drawDots = t => {
-  const sc = Math.min(W, H) / S * .86, ox = (W - S * sc) / 2, oy = (H - S * sc) / 2, T = targets[shape];
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-  for (let i = 0; i < N; i++) {
-    const k = i * 2;
-    P[k] += (T[k] - P[k]) * .07; P[k + 1] += (T[k + 1] - P[k + 1]) * .07;
-    let x = ox + P[k] * sc + Math.sin(t * .0016 + seed[i]) * 1.1, y = oy + P[k + 1] * sc + Math.cos(t * .0013 + seed[i]) * 1.1;
-    const dx = x - mxp, dy = y - myp, d2 = dx * dx + dy * dy;
-    if (d2 < 2600) { const f = (1 - d2 / 2600) * 14 / Math.sqrt(d2 + 1); x += dx * f; y += dy * f; }
-    cx.fillStyle = i % 5 ? ACC : ACC2; cx.globalAlpha = .55 + (i % 7) * .06;
-    cx.fillRect(x, y, size[i] * 1.6, size[i] * 1.6);
-  }
-  cx.globalAlpha = 1;
-};
-const loop = t => { if (heroVis) drawDots(t); requestAnimationFrame(loop); };
-if (reduce) { for (let i = 0; i < N * 2; i++) P[i] = targets[0][i]; drawDots(0); } else requestAnimationFrame(loop);
-
-const rot = $("#rot"), toast = $("#toast"), tRole = $("#tRole"), tMsg = $("#tMsg");
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const setText = s => { rot.innerHTML = s.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '<span class="car" aria-hidden="true"></span>'; };
-const cycle = async () => {
-  if (reduce) return;
-  setText(ROLES[0].p);
-  for (let n = 1; ; n++) {
-    await sleep(3400);
-    const from = ROLES[(n - 1) % ROLES.length].p, nx = ROLES[n % ROLES.length];
-    for (let i = from.length; i >= 0; i--) { setText(from.slice(0, i)); await sleep(28); }
-    shape = n % ROLES.length;
-    toast.classList.add("swap"); await sleep(250);
-    tRole.textContent = nx.r; tMsg.textContent = nx.m; toast.classList.remove("swap");
-    for (let i = 1; i <= nx.p.length; i++) { setText(nx.p.slice(0, i)); await sleep(48); }
-  }
-};
-cycle();
 
 /* VSL-plek */
 /* VSL: YouTube-video, laadt pas na een klik (snelle pagina) */
@@ -2335,101 +2267,6 @@ if ("IntersectionObserver" in window && !reduce) {
 }
 $$(".pf-arrows .arrow").forEach(b => b.addEventListener("click", () => pf.scrollBy({ left: b.dataset.dir * pf.clientWidth * .84, behavior: reduce ? "auto" : "smooth" })));
 
-/* ── octopus die met zijn armen klanten aantrekt ── */
-const NODES = [
-  ["Website", 320, 46, "Het middelpunt: alles leidt hierheen."], ["Bedrijfsprofiel", 528, 92, "Op de kaart, met reviews en openingstijden."],
-  ["Reviews", 596, 212, "Sterren die nieuwe klanten vertrouwen geven."], ["WhatsApp", 508, 340, "Een vraag stellen zonder te bellen."],
-  ["Agenda", 320, 378, "Online een afspraak of reservering inplannen."], ["Webshop", 132, 340, "Producten verkopen met iDEAL."],
-  ["Kaart", 44, 212, "Zichtbaar in Google Maps, bij jou in de buurt."], ["Google", 112, 92, "Klanten vinden je via wat ze zoeken."],
-];
-const svg = $("#gsvg"), ns = "http://www.w3.org/2000/svg", O = [320, 196];
-const mk = (t, a, p = svg) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
-const graph = $("#graph"), ginfo = $("#ginfo"), gcount = $("#gcount");
-const gTen = mk("g", {}), gPeople = mk("g", {}), gHead = mk("g", {}), gNodes = mk("g", {}), gFx = mk("g", {});
-const SEG = 26;
-const arms = NODES.map(([name, x, y], i) => {
-  const dx = x - O[0], dy = y - O[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-  const base = [O[0] + ux * 26, O[1] + 14 + uy * 18];
-  const tip = [x - ux * 12, y - uy * 12];
-  return { i, name, ux, uy, base, tip, ph: i * 1.7, grab: 0, el: mk("path", { class: "ten" }, gTen), su: [0, 1, 2, 3].map(() => mk("circle", { class: "suck", r: 1.6 }, gTen)) };
-});
-// punt op een arm: t=0 bij het lijf, t=1 bij de punt
-const armPt = (a, t, time) => {
-  const bx = a.base[0] + (a.tip[0] - a.base[0]) * t, by = a.base[1] + (a.tip[1] - a.base[1]) * t;
-  const px = -a.uy, py = a.ux, env = Math.sin(Math.PI * t) * (1 - a.grab * .5);
-  const w = Math.sin(t * 5 - time * 1.7 + a.ph) * 14 * env + Math.sin(t * 2.2 + time * .9 + a.ph) * 6 * t;
-  return [bx + px * w, by + py * w];
-};
-const drawArm = (a, time) => {
-  const L = [], R = [];
-  for (let s = 0; s <= SEG; s++) {
-    const t = s / SEG, p = armPt(a, t, time), q = armPt(a, Math.min(1, t + .02), time);
-    let nx = -(q[1] - p[1]), ny = q[0] - p[0]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
-    const w = 8.5 * (1 - t) + 1.4;
-    L.push([p[0] + nx * w, p[1] + ny * w]); R.push([p[0] - nx * w, p[1] - ny * w]);
-  }
-  const pts = L.concat(R.reverse());
-  a.el.setAttribute("d", "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z");
-  a.su.forEach((c, k) => { const p = armPt(a, .22 + k * .17, time); c.setAttribute("cx", p[0].toFixed(1)); c.setAttribute("cy", p[1].toFixed(1)); c.setAttribute("r", (2.6 - k * .45).toFixed(2)); });
-};
-// lijf
-mk("ellipse", { cx: O[0], cy: O[1] - 6, rx: 44, ry: 46, class: "head" }, gHead);
-mk("ellipse", { cx: O[0] - 14, cy: O[1] - 28, rx: 14, ry: 10, class: "shine" }, gHead);
-const eyes = [[-14, 0], [14, 0]].map(([ex]) => { mk("circle", { cx: O[0] + ex, cy: O[1] + 2, r: 8, class: "eye" }, gHead); return mk("circle", { cx: O[0] + ex, cy: O[1] + 2, r: 4, class: "pupil" }, gHead); });
-mk("rect", { x: O[0] - 38, y: O[1] + 52, width: 76, height: 24, rx: 12, class: "tagbg" }, gHead);
-mk("text", { x: O[0], y: O[1] + 68, class: "tag" }, gHead).textContent = "Jouw zaak";
-// knooppunten
-let focusArm = -1;
-NODES.forEach(([name, x, y, d], i) => {
-  const g = mk("g", { class: "n", tabindex: 0, role: "button", "aria-label": name + ": " + d }, gNodes);
-  mk("circle", { cx: x, cy: y, r: 22, class: "hit" }, g); mk("circle", { cx: x, cy: y, r: 7 }, g); mk("text", { x, y: y - 14 }, g).textContent = name;
-  const on = () => { focusArm = i; graph.classList.add("focus"); g.classList.add("on"); arms.forEach(a => a.el.classList.toggle("hot", a.i === i)); ginfo.innerHTML = `<b>${name}:</b> ${d}`; };
-  const off = () => { focusArm = -1; graph.classList.remove("focus"); g.classList.remove("on"); arms.forEach(a => a.el.classList.remove("hot")); };
-  g.addEventListener("pointerenter", on); g.addEventListener("pointerleave", off); g.addEventListener("focus", on); g.addEventListener("blur", off);
-});
-// mensen
-const person = cls => { const g = mk("g", { class: "pp " + cls }, gPeople); mk("circle", { cx: 0, cy: -9, r: 4.2 }, g); mk("path", { d: "M-6 4a6 7 0 0 1 12 0v2h-12z" }, g); return g; };
-const people = []; let count = 0, spawnT = 0; const PS = matchMedia("(max-width:600px)").matches ? 1.6 : 1;
-const spawn = () => {
-  const a = arms[focusArm >= 0 && Math.random() < .7 ? focusArm : (Math.random() * arms.length) | 0];
-  const sx = Math.max(14, Math.min(626, a.tip[0] + a.ux * 70 + (Math.random() - .5) * 60)), sy = Math.max(18, Math.min(400, a.tip[1] + a.uy * 70 + (Math.random() - .5) * 40));
-  people.push({ a, s: [sx, sy], ph: 0, t: 0, el: person(Math.random() < .35 ? "c2" : "") });
-};
-const fx = (x, y) => {
-  const r = mk("circle", { cx: x, cy: y, r: 10, class: "ring" }, gFx), t = mk("text", { x, y: y - 50, class: "plus" }, gFx); t.textContent = "+1 klant";
-  const t0 = performance.now();
-  const step = n => { const k = (n - t0) / 900; if (k >= 1) { r.remove(); t.remove(); return; }
-    r.setAttribute("r", 10 + k * 46); r.setAttribute("opacity", 1 - k); t.setAttribute("y", y - 52 - k * 22); t.setAttribute("opacity", k < .2 ? k * 5 : 1 - (k - .2) / .8); requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-};
-const ease = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
-let gLast = 0, gOn = false;
-new IntersectionObserver(es => { gOn = es[0].isIntersecting; }).observe(graph);
-const octo = now => {
-  const dt = Math.min(.05, gLast ? (now - gLast) / 1000 : 0); gLast = now; const time = now / 1000;
-  arms.forEach(a => { a.grab = Math.max(0, a.grab - dt * 1.5); drawArm(a, time); });
-  spawnT -= dt; if (spawnT <= 0 && people.length < 7) { spawn(); spawnT = .75 + Math.random() * .6; }
-  let look = null;
-  for (let k = people.length - 1; k >= 0; k--) {
-    const p = people[k]; p.t += dt; let x, y, sc = 1;
-    if (p.ph === 0) {                       // loopt naar de arm
-      const q = Math.min(1, p.t / 1.5), e = ease(q), tp = armPt(p.a, 1, time);
-      x = p.s[0] + (tp[0] - p.s[0]) * e; y = p.s[1] + (tp[1] - p.s[1]) * e + Math.sin(p.t * 14) * 1.2 * (1 - q);
-      if (q >= 1) { p.ph = 1; p.t = 0; p.a.grab = 1; }
-    } else if (p.ph === 1) {                // wordt naar binnen getrokken
-      const q = Math.min(1, p.t / 1.6), pt = armPt(p.a, 1 - ease(q), time); x = pt[0]; y = pt[1] - 4; sc = 1 - q * .35; look = pt;
-      if (q >= 1) { p.ph = 2; p.t = 0; }
-    } else {                                // verdwijnt in het lijf
-      const q = Math.min(1, p.t / .3), pt = armPt(p.a, 0, time); x = pt[0]; y = pt[1] - 4; sc = .65 * (1 - q);
-      if (q >= 1) { p.el.remove(); people.splice(k, 1); count++; gcount.textContent = count; fx(O[0], O[1] - 6); continue; }
-    }
-    p.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(sc * PS).toFixed(2)})`);
-  }
-  if (look) { const dx = look[0] - O[0], dy = look[1] - O[1], l = Math.hypot(dx, dy) || 1; eyes.forEach((e, j) => { e.setAttribute("cx", O[0] + (j ? 14 : -14) + dx / l * 3); e.setAttribute("cy", O[1] + 2 + dy / l * 3); }); }
-};
-const oLoop = t => { if (gOn) octo(t); requestAnimationFrame(oLoop); };
-if (reduce) { arms.forEach(a => drawArm(a, 0)); } else requestAnimationFrame(oLoop);
-
 /* vragen als chat */
 const chat = $("#chat");
 $$(".qa", chat).forEach(w => {
@@ -2480,6 +2317,162 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     dd.addEventListener('mouseleave',()=>set(false));}
   document.querySelectorAll('.acc').forEach(a=>{const b=a.querySelector('.acc-btn');
     b.addEventListener('click',()=>{const o=!a.classList.contains('open');a.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});});
+})();
+</script>
+<script id="hero-o-js">
+(() => {
+"use strict";
+const cv = document.getElementById("octo"); if (!cv) return;
+const cx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tags = [...document.querySelectorAll(".oct")];
+const NA = 8, SEG = 30, RING = 6;
+
+/* ---- kop: ellipsoide van punten ---- */
+const H = [];
+const HN = 230;
+for (let i = 0; i < HN; i++) {
+  const y = 1 - 2 * (i + .5) / HN, r = Math.sqrt(1 - y * y), th = i * 2.39996;
+  let X = Math.cos(th) * r * .33, Y = y * .4, Z = Math.sin(th) * r * .33;
+  if (Y < -.18) { X *= 1 + (Y + .18) * 1.2; Z *= 1 + (Y + .18) * 1.2; }  // smaller naar de armen toe
+  H.push([X, Y + .42, Z]);
+}
+const HE = [];
+for (let i = 0; i < HN; i++) {
+  const d = [];
+  for (let j = i + 1; j < HN; j++) { const a = H[i], b = H[j]; d.push([(a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2, j]); }
+  d.sort((a, b) => a[0] - b[0]);
+  for (let m = 0; m < Math.min(3, d.length); m++) if (d[m][0] < .02) HE.push([i, d[m][1]]);
+}
+
+/* ---- armen ---- */
+const arm = (k, t) => {
+  // middenlijn in (rho, y) vlak dat draait om de y-as
+  const phi0 = k / NA * Math.PI * 2 + .2;
+  const pts = []; let rho = .12, y = .14, a = -1.25, phi = phi0;
+  const len = 1.18, ds = len / SEG;
+  const sway = Math.sin(t * .0009 + k * 1.7), sway2 = Math.sin(t * .0013 + k * 2.3);
+  for (let i = 0; i <= SEG; i++) {
+    const u = i / SEG;
+    const ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(phi), sp = Math.sin(phi);
+    pts.push({ c: [rho * cp, y, rho * sp], T: [ca * cp, sa, ca * sp], N1: [-sp, 0, cp], r: .075 * Math.pow(1 - u, .85) + .006, u });
+    const kap = 1.1 + 5.2 * u * u * (1 + .35 * sway) + .5 * sway2;
+    a += kap * ds;
+    phi += .55 * sway2 * ds * (u + .2);
+    rho += Math.cos(a) * ds; y += Math.sin(a) * ds;
+  }
+  return pts;
+};
+
+/* ---- puls langs een arm ---- */
+let pulses = [], ci = 0, flashK = -1, flash = 0;
+const fire = () => {
+  pulses.push({ k: ci, p: 0 });
+  ci = (ci + 3) % NA;
+};
+
+/* ---- tekenen ---- */
+let w = 0, h = 0, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0, drag = null, rotOff = 0;
+const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); const r = cv.getBoundingClientRect(); w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr; };
+new ResizeObserver(size).observe(cv); size();
+cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width - .5; tmy = (e.clientY - r.top) / r.height - .5; if (drag !== null) { rotOff += (e.clientX - drag) * .008; drag = e.clientX; } });
+cv.addEventListener("pointerleave", () => { tmx = tmy = 0; drag = null; });
+cv.addEventListener("pointerdown", e => { drag = e.clientX; cv.style.cursor = "grabbing"; });
+addEventListener("pointerup", () => { drag = null; cv.style.cursor = ""; });
+
+let last = 0, nextFire = 600, vis = true;
+new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(cv);
+
+const draw = t => {
+  requestAnimationFrame(draw);
+  if (!vis || !w) return;
+  const dt = Math.min(50, t - last || 16); last = t;
+  mx += (tmx - mx) * .06; my += (tmy - my) * .06;
+  const ay = t * .00012 + mx * .8 + rotOff, ax = .38 + my * .3;
+  const ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
+  const S = Math.min(w * .9, h) * .58, ox = w / 2, oy = h * .5;
+  const P = ([x, y, z]) => {
+    const X = x * ca + z * sa, Z = -x * sa + z * ca, Y = y * cb - Z * sb, Z2 = y * sb + Z * cb;
+    const f = 3.2 / (3.2 + Z2);
+    return [ox + X * S * f, oy - Y * S * f, Z2, f];
+  };
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
+  const al = z => Math.max(.12, Math.min(1, .62 - z * .5));
+
+  /* armen opbouwen */
+  const A = [];
+  for (let k = 0; k < NA; k++) {
+    const c = arm(k, reduce ? 0 : t);
+    const rings = c.map(o => {
+      const T = o.T, N1 = o.N1, N2 = [T[1] * N1[2] - T[2] * N1[1], T[2] * N1[0] - T[0] * N1[2], T[0] * N1[1] - T[1] * N1[0]];
+      const ring = [];
+      for (let j = 0; j < RING; j++) { const b = j / RING * Math.PI * 2, cs = Math.cos(b) * o.r, sn = Math.sin(b) * o.r; ring.push(P([o.c[0] + N1[0] * cs + N2[0] * sn, o.c[1] + N1[1] * cs + N2[1] * sn, o.c[2] + N1[2] * cs + N2[2] * sn])); }
+      return { m: P(o.c), ring, u: o.u };
+    });
+    A.push(rings);
+  }
+
+  /* lijnen */
+  cx.lineWidth = .9;
+  for (let k = 0; k < NA; k++) {
+    const R = A[k];
+    for (let i = 0; i < R.length; i++) {
+      for (let j = 0; j < RING; j++) {
+        const p = R[i].ring[j], q = R[i].ring[(j + 1) % RING];
+        cx.strokeStyle = `rgba(29,143,216,${al(p[2]) * .5})`;
+        cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]);
+        if (i + 1 < R.length) { const n = R[i + 1].ring[j]; cx.moveTo(p[0], p[1]); cx.lineTo(n[0], n[1]); }
+        cx.stroke();
+      }
+    }
+  }
+  cx.lineWidth = .8;
+  for (const [i, j] of HE) {
+    const p = P(H[i]), q = P(H[j]);
+    cx.strokeStyle = `rgba(29,143,216,${al(p[2]) * .42})`;
+    cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke();
+  }
+
+  /* punten */
+  for (let k = 0; k < NA; k++) for (const r of A[k]) for (let j = 0; j < RING; j++) {
+    const p = r.ring[j], s = (j === 3 && r.u > .08 && r.u < .9) ? 1.9 : 1.15;   // zuignapjes aan de onderkant
+    cx.fillStyle = j === 3 ? `rgba(82,184,239,${al(p[2])})` : `rgba(29,143,216,${al(p[2]) * .8})`;
+    cx.beginPath(); cx.arc(p[0], p[1], s * p[3], 0, 6.283); cx.fill();
+  }
+  for (const v of H) { const p = P(v); cx.fillStyle = `rgba(29,143,216,${al(p[2]) * .85})`; cx.beginPath(); cx.arc(p[0], p[1], 1.25 * p[3], 0, 6.283); cx.fill(); }
+
+  /* kern-gloed in de kop */
+  const hc = P([0, .42, 0]), g = cx.createRadialGradient(hc[0], hc[1], 0, hc[0], hc[1], S * .34);
+  g.addColorStop(0, "rgba(255,255,255,.85)"); g.addColorStop(.35, "rgba(150,215,250,.35)"); g.addColorStop(1, "rgba(150,215,250,0)");
+  cx.fillStyle = g; cx.beginPath(); cx.arc(hc[0], hc[1], S * .34, 0, 6.283); cx.fill();
+
+  /* pulsen */
+  if (!reduce && t > nextFire) { fire(); nextFire = t + 1500; }
+  pulses = pulses.filter(pl => {
+    pl.p += dt / 1300;
+    if (pl.p >= 1) { flashK = pl.k; flash = 1; return false; }
+    const R = A[pl.k], f = pl.p * (R.length - 1), i = Math.floor(f), e = f - i, a = R[i].m, b = R[Math.min(i + 1, R.length - 1)].m;
+    const x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e;
+    for (let q = 1; q <= 6; q++) { const ii = Math.max(0, i - q * 2), m = R[ii].m; cx.fillStyle = `rgba(82,184,239,${.35 - q * .05})`; cx.beginPath(); cx.arc(m[0], m[1], 3.2 - q * .35, 0, 6.283); cx.fill(); }
+    const gg = cx.createRadialGradient(x, y, 0, x, y, 16);
+    gg.addColorStop(0, "rgba(255,255,255,1)"); gg.addColorStop(.3, "rgba(120,205,250,.8)"); gg.addColorStop(1, "rgba(120,205,250,0)");
+    cx.fillStyle = gg; cx.beginPath(); cx.arc(x, y, 16, 0, 6.283); cx.fill();
+    return true;
+  });
+  flash = Math.max(0, flash - dt / 1800);
+
+  /* labels aan de armpunten */
+  for (let k = 0; k < NA; k++) {
+    const R = A[k], tip = R[Math.round(R.length * .8)].m, el = tags[k]; if (!el) continue;
+    const z = tip[2], o = Math.max(.4, Math.min(1, .8 - z * .55)), sc = Math.min(1, .82 + tip[3] * .18);
+    const hw = (el.offsetWidth || 90) * sc / 2 + 6, x = Math.max(hw, Math.min(w - hw, tip[0]));
+    el.style.transform = `translate(${x}px,${tip[1]}px) translate(-50%,-140%) scale(${sc.toFixed(3)})`;
+    el.style.opacity = (k === flashK && flash > 0 ? 1 : o).toFixed(2);
+    el.style.zIndex = z < 0 ? 2 : 1;
+    el.classList.toggle("on", k === flashK && flash > .05);
+  }
+};
+requestAnimationFrame(draw);
 })();
 </script>
 </body></html>
