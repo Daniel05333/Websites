@@ -1281,6 +1281,95 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
 
 
 
+<style id="aq-x">
+/* ===== Gratis concept: nieuw ontwerp ===== */
+.aq-hero{position:relative;isolation:isolate;overflow-x:clip}
+.aq-hero::before{content:"";position:absolute;z-index:-1;left:50%;top:120px;width:900px;height:900px;margin-left:-450px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--i-rgb),.28),transparent 70%);pointer-events:none;animation:aq-breathe 9s ease-in-out infinite}
+@keyframes aq-breathe{50%{transform:scale(1.08);opacity:.7}}
+.aq-hero .eyebrow{margin-inline:auto}
+.aq-hero h1{max-width:16ch}
+.aq-hero .checks span::before{background:var(--accent-soft)!important;color:var(--accent-deep)!important}
+
+/* formulierkaart met lichtrand */
+.fcard{border-radius:28px!important;box-shadow:0 0 0 1px var(--line),0 40px 80px -44px rgba(10,50,100,.5)!important;overflow:visible}
+.fx-ring{position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--ow-a),transparent 0deg,transparent 250deg,rgba(var(--i-rgb),.25) 280deg,#52b8ef 318deg,#93ddff 336deg,#ffffff 348deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ow-spin 7s linear infinite}
+.fcard .bar{height:6px!important;border-radius:28px 28px 0 0!important;overflow:hidden}
+.fcard .bar i{transition:width .7s cubic-bezier(.16,1,.3,1)!important;background:linear-gradient(90deg,var(--i4),var(--i3),#93ddff,var(--i3))!important;background-size:200% 100%!important;animation:x-line 3s linear infinite}
+
+/* antwoordtegels */
+.tiles{gap:10px!important}
+.tile{grid-template-columns:44px minmax(0,1fr) 24px!important;gap:14px!important;min-height:72px!important;padding:12px 14px 12px 12px!important;border-radius:18px!important;background:#fff!important;
+  box-shadow:inset 0 0 0 1.5px var(--line)!important;font-weight:600!important;font-size:15px!important;line-height:1.3!important;overflow:hidden;transform:none!important;
+  transition:box-shadow .25s,background .25s,translate .35s cubic-bezier(.16,1,.3,1)!important}
+.tile:hover:not([disabled]){translate:0 -3px;box-shadow:inset 0 0 0 1.5px var(--i3),0 14px 28px -18px rgba(29,143,216,.7)!important}
+.tile:active:not([disabled]){translate:0 1px}
+.tile .ti{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--accent-deep);background:var(--accent-soft);transition:all .35s cubic-bezier(.16,1,.3,1)}
+.tile .ti svg{width:22px;height:22px}
+.tile .mk{grid-column:3;grid-row:1;width:24px!important;height:24px!important;border-radius:50%!important;background:#fff!important;box-shadow:inset 0 0 0 1.5px var(--line-2)!important;transform:none!important}
+.tile .mk svg{width:13px!important;height:13px!important}
+.tile[aria-pressed="true"]{background:linear-gradient(180deg,#f4faff,#e4f2fe)!important;box-shadow:inset 0 0 0 2px var(--i4),0 16px 30px -20px rgba(29,143,216,.8)!important}
+.tile[aria-pressed="true"] .ti{color:#04192b;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 50%),linear-gradient(180deg,var(--i2),var(--i4));box-shadow:inset 0 1px 1px #fff,0 8px 18px -8px rgba(29,143,216,.8);transform:rotate(-6deg) scale(1.06)}
+.tile[aria-pressed="true"] .mk{background:linear-gradient(180deg,var(--i3),var(--i4))!important;box-shadow:0 4px 10px -3px rgba(29,143,216,.8)!important;animation:aq-tick .45s cubic-bezier(.16,1,.3,1)}
+.tile[aria-pressed="true"] .mk svg{color:#04192b!important}
+@keyframes aq-tick{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.tile small{font-weight:400}
+.tiles.chips{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important}
+.tiles.chips .tile{grid-template-columns:34px minmax(0,1fr) 20px!important;min-height:56px!important;gap:10px!important;padding:10px 12px 10px 10px!important;font-size:14px!important}
+.tiles.chips .ti{width:34px;height:34px;border-radius:11px}
+.tiles.chips .ti svg{width:18px;height:18px}
+.tiles.chips .mk{width:20px!important;height:20px!important}
+.tiles.duo .tile{grid-template-columns:44px minmax(0,1fr)!important}
+.tiles.duo .tile svg.ic{width:44px!important;height:44px!important;padding:11px;border-radius:14px;background:var(--accent-soft);color:var(--accent-deep)!important}
+.tiles.duo .tile[aria-pressed="true"] svg.ic{background:linear-gradient(180deg,var(--i2),var(--i4));color:#04192b!important}
+.pane:not([hidden]) .tile{animation:aq-in .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes aq-in{from{opacity:0;translate:0 14px;scale:.97}}
+.rp{position:absolute;border-radius:50%;background:rgba(var(--i-rgb),.35);transform:scale(0);animation:aq-rp .6s ease-out forwards;pointer-events:none}
+@keyframes aq-rp{to{transform:scale(1);opacity:0}}
+.fld input{background:#f7f9fd!important;box-shadow:inset 0 0 0 1.5px var(--line)!important;transition:box-shadow .2s,background .2s}
+.fld input:focus{background:#fff!important;box-shadow:inset 0 0 0 2px var(--i4),0 0 0 4px rgba(var(--i-rgb),.25)!important}
+.aq-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;border-radius:inherit}
+
+/* secties onder het formulier */
+.aq-sec{padding-block:clamp(56px,8vw,110px) 0}
+.aq-get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.aq-get .x-card{text-align:left}
+.aq-mock{height:120px;border-radius:14px;margin-bottom:6px;background:linear-gradient(180deg,#f4faff,#e6f3fe);box-shadow:inset 0 0 0 1px #dcebfb;position:relative;overflow:hidden}
+.aq-mock i{position:absolute;border-radius:6px;background:#fff;box-shadow:0 0 0 1px #dcebfb}
+.aq-mock .m1{left:14px;right:14px;top:14px;height:12px;background:#fff}
+.aq-mock .m2{left:14px;top:36px;width:55%;height:44px;background:linear-gradient(135deg,var(--i3),var(--i5));box-shadow:none;animation:aq-shine 3.5s ease-in-out infinite}
+.aq-mock .m3{left:14px;bottom:14px;width:28%;height:16px;border-radius:99px;background:var(--i4);box-shadow:none}
+.aq-mock .m4{right:14px;top:36px;width:28%;height:70px}
+@keyframes aq-shine{50%{filter:brightness(1.15)}}
+.aq-mock.chat{display:grid;align-content:center;gap:8px;padding:14px}
+.aq-mock.chat b{justify-self:start;max-width:80%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:#fff;font:500 12.5px/1.3 var(--f-sans);color:var(--ink-2);box-shadow:0 0 0 1px #dcebfb}
+.aq-mock.chat b.me{justify-self:end;border-radius:14px 14px 4px 14px;background:linear-gradient(180deg,var(--i3),var(--i4));color:#04192b;box-shadow:none}
+.aq-mock.plan{display:grid;align-content:center;padding:14px 18px;gap:9px}
+.aq-mock.plan span{display:flex;align-items:center;gap:10px;font:600 13px/1 var(--f-sans);color:var(--ink-2)}
+.aq-mock.plan span::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--i4);color:#04192b}
+.aq-mock.plan span:last-child::before{content:"";background:#fff;box-shadow:inset 0 0 0 1.5px var(--i4)}
+.aq-faq{max-width:48rem;margin:0 auto;display:grid;gap:10px}
+.aq-faq details{border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);padding:0 20px;transition:box-shadow .25s}
+.aq-faq details[open]{box-shadow:0 0 0 1.5px var(--i3),0 18px 34px -24px rgba(29,143,216,.6)}
+.aq-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:700;font-size:16px}
+.aq-faq summary::-webkit-details-marker{display:none}
+.aq-faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-deep);font-size:18px;transition:transform .3s}
+.aq-faq details[open] summary::after{transform:rotate(45deg)}
+.aq-faq p{margin:0 0 18px;color:var(--ink-2)}
+.aq-end{padding-bottom:clamp(40px,5vw,64px)}
+@media (max-width:900px){.aq-get{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.tile{min-height:64px!important}.tiles.chips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.tiles.chips .tile{grid-template-columns:30px minmax(0,1fr)!important;font-size:13.5px!important}.tiles.chips .mk{display:none!important}.tiles.chips .ti{width:30px;height:30px}}
+@media (min-width:561px){
+  .tiles:not(.chips):not(.duo) .tile{grid-template-columns:minmax(0,1fr) 24px!important;grid-template-rows:auto auto;align-items:start!important;gap:12px 10px!important;padding:16px!important;min-height:0!important}
+  .tiles:not(.chips):not(.duo) .tile .ti{grid-column:1;grid-row:1}
+  .tiles:not(.chips):not(.duo) .tile .mk{grid-column:2!important;grid-row:1!important}
+  .tiles:not(.chips):not(.duo) .tile > span:not(.mk){grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.fx-ring,.aq-hero::before,.fcard .bar i,.pane:not([hidden]) .tile,.tile[aria-pressed="true"] .mk{animation:none!important}}
+</style>
+
+
 <style id="ow-menu">
 /* ===== menu: Diensten klapt uit, logo zonder naam ===== */
 .nav .logo::after{content:none!important}
@@ -1342,8 +1431,7 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
     <nav class="nav-in" aria-label="Hoofdmenu">
       <a class="logo" href="./" aria-label="OctoWebs, naar de homepagina"></a>
       <ul class="links">
-        <li class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="ddPan">Diensten<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-pan" id="ddPan"><a href="./#diensten"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Websites</b><small>Op maat, snel en goed vindbaar</small></span></a><a href="systemen.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span><b>Systemen op maat</b><small>Boekingen, dashboards en planning</small></span></a><a href="branding.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span><b>Branding en drukwerk</b><small>Logo, huisstijl, menukaarten</small></span></a><a href="social-media.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><span><b>Social media</b><small>Content die klanten oplevert</small></span></a><a href="foto-video.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Foto en video</b><small>Fotoshoots, bedrijfsvideo en reels</small></span></a><a class="feat" href="consultancy.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1.2.8 2V16h6v-.4c0-.8.3-1.5.8-2A6 6 0 0 0 12 3z"/><path d="M12 7v3l2 1"/></svg></span><span><b>Consultancy<span class="dd-new">Nieuw</span></b><small>Het brein achter je business: we denken mee over meer boekingen, reserveringen en bestellingen</small></span><em aria-hidden="true">→</em></a></div></li>
-        <li><a href="consultancy.html">Consultancy</a></li>
+        <li class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="ddPan">Diensten<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-pan" id="ddPan"><a href="./#diensten"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Websites</b><small>Op maat, snel en goed vindbaar</small></span></a><a href="systemen.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span><b>Systemen op maat</b><small>Boekingen, dashboards en planning</small></span></a><a href="branding.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span><b>Branding en drukwerk</b><small>Logo, huisstijl, menukaarten</small></span></a><a href="social-media.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><span><b>Social media</b><small>Content die klanten oplevert</small></span></a><a href="foto-video.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Foto en video</b><small>Fotoshoots, bedrijfsvideo en reels</small></span></a><a class="feat" href="consultancy.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1.2.8 2V16h6v-.4c0-.8.3-1.5.8-2A6 6 0 0 0 12 3z"/><path d="M12 7v3l2 1"/></svg></span><span><b>Consultancy<span class="dd-new">Nieuw</span></b><small>Het brein achter je business, voor meer klanten</small></span><em aria-hidden="true">→</em></a></div></li>
         <li><a href="pakketten.html">Pakketten</a></li>
         <li><a href="./#werkwijze">Werkwijze</a></li>
         <li><a href="werk.html">Ons werk</a></li>
@@ -1356,7 +1444,7 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
       </div>
     </nav>
     <div class="sheet" id="sheet" hidden>
-      <a href="./">Home</a><div class="acc"><button class="acc-btn" type="button" aria-expanded="false">Diensten<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button><div class="acc-pan"><div><a href="./#diensten"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Websites</b><small>Op maat, snel en goed vindbaar</small></span></a><a href="systemen.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span><b>Systemen op maat</b><small>Boekingen, dashboards en planning</small></span></a><a href="branding.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span><b>Branding en drukwerk</b><small>Logo, huisstijl, menukaarten</small></span></a><a href="social-media.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><span><b>Social media</b><small>Content die klanten oplevert</small></span></a><a href="foto-video.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Foto en video</b><small>Fotoshoots, bedrijfsvideo en reels</small></span></a></div></div></div><a href="consultancy.html">Consultancy<span class="dd-new">Nieuw</span></a><a href="pakketten.html">Pakketten</a><a href="aanvraag.html" aria-current="page">Gratis concept</a><a class="cal-m" href="gesprek-plannen.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan een gesprek</a><a href="./#werkwijze">Werkwijze</a><a href="werk.html">Ons werk</a><a href="./#vragen">FAQ</a><a class="own-m" href="beheer.php" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Eigenaar inloggen</a>
+      <a href="./">Home</a><div class="acc"><button class="acc-btn" type="button" aria-expanded="false">Diensten<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button><div class="acc-pan"><div><a href="./#diensten"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Websites</b><small>Op maat, snel en goed vindbaar</small></span></a><a href="systemen.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span><b>Systemen op maat</b><small>Boekingen, dashboards en planning</small></span></a><a href="branding.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span><b>Branding en drukwerk</b><small>Logo, huisstijl, menukaarten</small></span></a><a href="social-media.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><span><b>Social media</b><small>Content die klanten oplevert</small></span></a><a href="foto-video.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Foto en video</b><small>Fotoshoots, bedrijfsvideo en reels</small></span></a><a href="consultancy.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1.2.8 2V16h6v-.4c0-.8.3-1.5.8-2A6 6 0 0 0 12 3z"/><path d="M12 7v3l2 1"/></svg></span><span><b>Consultancy<span class="dd-new">Nieuw</span></b><small>Het brein achter je business, voor meer klanten</small></span></a></div></div></div><a href="pakketten.html">Pakketten</a><a href="aanvraag.html" aria-current="page">Gratis concept</a><a class="cal-m" href="gesprek-plannen.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan een gesprek</a><a href="./#werkwijze">Werkwijze</a><a href="werk.html">Ons werk</a><a href="./#vragen">FAQ</a><a class="own-m" href="beheer.php" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Eigenaar inloggen</a>
     </div>
   </div>
 </header>
@@ -1364,14 +1452,14 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
 <main>
   <section class="aq-hero" id="formulier">
     <div class="wrap">
-      <span class="free"><b>Gratis</b>Websiteconcept + persoonlijk advies</span>
+      <span class="eyebrow pin">Gratis websiteconcept + persoonlijk advies</span>
       <h1>Ontvang een gratis websiteconcept <span class="it">en persoonlijk advies</span><span class="dot">.</span></h1>
       <p class="lead">Vier korte vragen en je gegevens, in ongeveer een minuut. Daarna maken wij een concept van jouw nieuwe website en kijken we persoonlijk welke richting bij je bedrijf past.</p>
       <div class="checks"><span>Persoonlijk advies</span><span>Vrijblijvend</span><span>Binnen één werkdag reactie</span></div>
 
       <div class="aq" style="text-align:left">
         <div class="form3d">
-          <div class="fcard" id="fcard">
+          <div class="fcard" id="fcard"><span class="fx-ring" aria-hidden="true"></span>
             <div class="bar"><i id="barFill"></i></div>
             <div class="fin">
               <div class="ftop" id="ftop"><span class="lbl" id="lbl">Je situatie</span><span class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span id="stepTxt">Stap 1 van 5 · 20%</span></span></div>
@@ -1473,6 +1561,52 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
       <div class="leads" id="leads" hidden style="text-align:left">
         <div class="leads-h"><div><h2>Binnengekomen aanvragen<span class="dot">.</span></h2><p>Alleen zichtbaar voor jou. Bezoekers zien dit niet.</p></div><button type="button" class="btn3 g" id="csv">Kopieer als lijst</button></div>
         <div class="lgrid" id="lgrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="aq-sec" aria-labelledby="krijg-h">
+    <div class="wrap">
+      <div class="head center" data-rv><span class="eyebrow">Wat je krijgt</span><h2 id="krijg-h">Een concept, <span class="it">geen verkooppraatje.</span></h2><p class="lead">Je vult de vragen in, wij gaan aan de slag. Je ziet eerst hoe je nieuwe website eruit kan zien, voordat je ergens aan vastzit.</p></div>
+      <div class="aq-get">
+        <article class="x-card" data-rv><div class="aq-mock" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i></div><span class="x-tag">Het concept</span><h3>Een eerste ontwerp van je website</h3><p>Afgestemd op je branche, je doel en je klanten. Zo zie je direct de richting.</p></article>
+        <article class="x-card" data-rv><div class="aq-mock chat" aria-hidden="true"><b>Wat wil je vooral bereiken?</b><b class="me">Meer afspraken via de site</b><b>Dan zetten we boeken bovenaan</b></div><span class="x-tag">Persoonlijk advies</span><h3>Eerlijk advies van Daniel</h3><p>Wat werkt in jouw branche en wat niet. Ook als je daarna niet met ons verder gaat.</p></article>
+        <article class="x-card" data-rv><div class="aq-mock plan" aria-hidden="true"><span>Concept bekijken</span><span>Wensen bespreken</span><span>Jij beslist</span></div><span class="x-tag">Duidelijk plan</span><h3>Een helder vervolg</h3><p>Je weet wat het kost, hoe lang het duurt en wanneer je live gaat. Jij beslist.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="aq-sec" aria-labelledby="hoe-h">
+    <div class="wrap">
+      <div class="head center" data-rv><span class="eyebrow">Zo werkt het</span><h2 id="hoe-h">Van aanvraag <span class="it">naar concept.</span></h2></div>
+      <ol class="x-steps" data-rv>
+        <li><h3>Vul de vragen in</h3><p>Vijf korte stappen, in ongeveer een minuut.</p></li>
+        <li><h3>We nemen contact op</h3><p>Binnen één werkdag, telefonisch of via WhatsApp.</p></li>
+        <li><h3>Je ziet je concept</h3><p>We laten zien hoe je nieuwe website eruit kan zien.</p></li>
+        <li><h3>Jij beslist</h3><p>Past het? Dan bouwen we verder. Zo niet, dan is het ook goed.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="aq-sec" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="head center" data-rv><span class="eyebrow">Goed om te weten</span><h2 id="faq-h">Vragen over het <span class="it">gratis concept.</span></h2></div>
+      <div class="aq-faq" data-rv>
+        <details><summary>Is het concept echt gratis?</summary><p>Ja. Het concept en het advies kosten niets en je zit nergens aan vast.</p></details>
+        <details><summary>Wat gebeurt er na mijn aanvraag?</summary><p>We nemen binnen één werkdag persoonlijk contact met je op, op de manier die jij kiest: bellen of WhatsApp.</p></details>
+        <details><summary>Moet ik al een website hebben?</summary><p>Nee. Heb je nog geen website, dan beginnen we gewoon vanaf nul.</p></details>
+        <details><summary>Wat als het concept me niet bevalt?</summary><p>Dan zeg je dat gewoon. We passen het aan naar je wensen, of je stopt. Jij beslist.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="aq-sec aq-end" aria-labelledby="aqcta-h">
+    <div class="wrap">
+      <div class="x-cta" data-rv>
+        <span class="eyebrow pin">Liever eerst praten?</span>
+        <h2 id="aqcta-h">Plan een gesprek <span class="it">of stuur een bericht.</span></h2>
+        <p>Wil je eerst even sparren voordat je iets invult? Kies een moment dat jou uitkomt, of stuur ons een WhatsApp.</p>
+        <div class="x-ctas"><a class="btn btn-p" href="gesprek-plannen.html">Plan een gesprek</a><a class="btn btn-w" href="https://wa.me/31648377004?text=Hoi%20OctoWebs!%20Ik%20heb%20een%20vraag%20over%20het%20gratis%20concept." target="_blank" rel="noopener">WhatsApp ons</a></div>
       </div>
     </div>
   </section>
@@ -1747,6 +1881,78 @@ show(S.probleem ? start : 1, 1);
 
 
 
+
+
+<script id="aq-x-js">
+(() => {
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const I = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const IC = {
+    "De uitstraling past niet meer bij ons": '<path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+    "De website levert te weinig aanvragen op": '<path d="M4 5h16v10H4z"/><path d="M4 12h5l1 2h4l1-2h5"/><path d="M12 18v3"/>',
+    "Ik word slecht gevonden in Google": '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    "De website werkt niet goed op mobiel": '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    "Ik kan de website moeilijk zelf aanpassen": '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+    "Ik heb nog geen website": '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    "Kapper of barber": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+    "Nagels of beauty": '<path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M5 19h14"/>',
+    "Restaurant of café": '<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M17 21V3c-2 1-3 3-3 6s1 4 3 4"/>',
+    "Zorg of welzijn": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    "Bouw of installatie": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    "Winkel of webshop": '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    "Coach of sport": '<path d="M3 12h3l3-7 4 14 3-7h5"/>',
+    "Iets anders": '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',
+    "Meer aanvragen of offerteverzoeken": '<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
+    "Meer telefoontjes of afspraken": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    "Beter gevonden worden in Google": '<path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/>',
+    "Professioneler en betrouwbaarder overkomen": '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+    "Duidelijker uitleggen wat we doen": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    "Producten, afspraken of reserveringen online verkopen": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "Zo snel mogelijk": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    "Binnen één tot twee maanden": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "Binnen drie tot zes maanden": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "Ik ben me nog aan het oriënteren": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    "Weet ik nog niet": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17.5v.01"/>'
+  };
+  const COIN = '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>';
+  document.querySelectorAll(".tiles[data-k]").forEach(t => {
+    if (t.dataset.k === "contact") return;
+    t.querySelectorAll(".tile").forEach((b, i) => {
+      b.style.setProperty("--i", i);
+      const d = IC[b.dataset.v] || (t.dataset.k === "budget" ? COIN : null);
+      if (d && !b.querySelector(".ti")) b.insertAdjacentHTML("afterbegin", '<i class="ti">' + I(d) + '</i>');
+    });
+  });
+  document.querySelectorAll(".tiles .tile").forEach((b, i) => { if (!b.style.getPropertyValue("--i")) b.style.setProperty("--i", i % 8); });
+  if (!RM) document.addEventListener("pointerdown", e => {
+    const b = e.target.closest(".tile"); if (!b || b.disabled) return;
+    const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, x = document.createElement("span");
+    x.className = "rp"; x.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+    b.appendChild(x); setTimeout(() => x.remove(), 650);
+  });
+  /* confetti als de aanvraag klaar is */
+  const card = document.getElementById("fcard"), klaar = document.querySelector('.pane[data-step="6"]');
+  if (card && klaar && !RM) {
+    const c = document.createElement("canvas"); c.className = "aq-confetti"; c.setAttribute("aria-hidden", "true"); card.appendChild(c);
+    new MutationObserver(() => { if (!klaar.hidden) feest(); }).observe(klaar, { attributes: true, attributeFilter: ["hidden"] });
+    function feest() {
+      const x = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2), W = c.width = card.clientWidth * dpr, H = c.height = card.clientHeight * dpr;
+      const kl = ["#0b7ff2", "#52b8ef", "#93ddff", "#1f9d55", "#f2b51b", "#0b1220"];
+      const p = Array.from({ length: 140 }, () => ({ x: W / 2, y: H * .25, vx: (Math.random() - .5) * 17 * dpr, vy: (-Math.random() * 13 - 4) * dpr, r: (Math.random() * 5 + 3) * dpr, a: Math.random() * 6, va: (Math.random() - .5) * .4, k: kl[Math.random() * kl.length | 0] }));
+      let t = 0;
+      (function f() {
+        x.clearRect(0, 0, W, H);
+        p.forEach(q => { q.vy += .38 * dpr; q.vx *= .985; q.x += q.vx; q.y += q.vy; q.a += q.va; x.save(); x.translate(q.x, q.y); x.rotate(q.a); x.fillStyle = q.k; x.globalAlpha = Math.max(0, 1 - t / 150); x.fillRect(-q.r / 2, -q.r / 4, q.r, q.r / 2); x.restore(); });
+        if (++t < 150) requestAnimationFrame(f); else x.clearRect(0, 0, W, H);
+      })();
+    }
+  }
+  /* secties laten verschijnen */
+  const rv = document.querySelectorAll(".aq-sec [data-rv]");
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); rv.forEach(el => io.observe(el)); }
+  else rv.forEach(el => el.classList.add("on"));
+})();
+</script>
 
 
 <script id="ow-menu-js">
