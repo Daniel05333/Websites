@@ -1383,6 +1383,24 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
 </style>
 
 
+<style id="brain-css">
+/* ===== CONSULTANCY: brein ===== */
+.br-x{padding:0;aspect-ratio:1/.92;max-width:600px;width:100%;margin:0 auto}
+.br-x::before{inset:8% 6% 6% 6%;background:radial-gradient(closest-side,rgba(var(--i-rgb),.55),rgba(var(--i-rgb),.12) 60%,transparent)}
+.br-x::after{content:"";position:absolute;inset:18%;z-index:-1;border-radius:50%;border:1px dashed rgba(29,143,216,.25);animation:x-turn 50s linear infinite}
+#brain{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.bx-chips{position:absolute;inset:0;pointer-events:none}
+.bx{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 10px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px var(--line),0 12px 26px -14px rgba(20,70,120,.5);font:700 13px/1 var(--f-sans);color:var(--ink-2);transition:box-shadow .4s,color .4s,transform .5s cubic-bezier(.16,1,.3,1);animation:bx-float 6s ease-in-out infinite}
+.bx:nth-child(2n){animation-delay:-2s}.bx:nth-child(3n){animation-delay:-4s}
+.bx::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-2);transition:background .4s,box-shadow .4s}
+.bx.on{color:var(--ink);transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 1.5px var(--i4),0 16px 30px -12px rgba(29,143,216,.7),0 0 30px -6px rgba(var(--i-rgb),.9)}
+.bx.on::before{background:var(--i4);box-shadow:0 0 0 4px rgba(29,143,216,.2),0 0 12px #52b8ef}
+@keyframes bx-float{50%{margin-top:-7px}}
+.br-x{margin-bottom:56px}.br-x .cx-tip{left:50%;right:auto;bottom:-58px;translate:-50% 0;max-width:340px;width:max-content;animation:none!important}
+@media (max-width:640px){.bx:nth-child(6){--x:10%!important}.bx:nth-child(3){--x:88%!important}.bx:nth-child(1){--x:14%!important}.bx{font-size:11.5px;padding:6px 10px 6px 8px;gap:5px}.bx::before{width:6px;height:6px}.br-x .cx-tip{bottom:-62px;max-width:300px}.br-x{margin-bottom:70px}}
+@media (prefers-reduced-motion:reduce){.bx,.br-x::after{animation:none}}
+</style>
+
 <style id="ow-menu">
 /* ===== menu: Diensten klapt uit, logo zonder naam ===== */
 .nav .logo::after{content:none!important}
@@ -1392,7 +1410,7 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
 .dd-btn:hover,.dd.open .dd-btn,.dd-btn[data-cur]{background:var(--accent-soft);color:var(--accent-deep)}
 .dd-btn svg{width:12px;height:12px;transition:transform .35s var(--ease)}
 .dd.open .dd-btn svg{transform:rotate(180deg)}
-.dd-pan{position:absolute;left:50%;top:calc(100% + 16px);width:580px;margin-left:-290px;padding:10px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 34px 70px -26px rgba(20,70,120,.5);display:grid;grid-template-columns:1fr 1fr;gap:4px;opacity:0;visibility:hidden;transform:translateY(-10px) scale(.97);transform-origin:50% 0;transition:opacity .2s,transform .35s var(--ease),visibility 0s .35s;z-index:5}
+.dd-pan{position:absolute;left:50%;top:calc(100% + 16px);width:620px;margin-left:-310px;padding:10px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 34px 70px -26px rgba(20,70,120,.5);display:grid;grid-template-columns:1fr 1fr;gap:4px;opacity:0;visibility:hidden;transform:translateY(-10px) scale(.97);transform-origin:50% 0;transition:opacity .2s,transform .35s var(--ease),visibility 0s .35s;z-index:5}
 .dd-pan::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
 .dd-pan::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 var(--line)}
 .dd.open .dd-pan{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .4s var(--ease)}
@@ -1441,7 +1459,7 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
     <nav class="nav-in" aria-label="Hoofdmenu">
       <a class="logo" href="./" aria-label="OctoWebs, naar de homepagina"></a>
       <ul class="links">
-        <li class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="ddPan">Diensten<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-pan" id="ddPan"><a href="./#diensten"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Websites</b><small>Op maat, snel en goed vindbaar</small></span></a><a href="systemen.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span><b>Systemen op maat</b><small>Boekingen, dashboards en planning</small></span></a><a href="branding.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span><b>Branding en drukwerk</b><small>Logo, huisstijl, menukaarten</small></span></a><a href="social-media.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><span><b>Social media</b><small>Content die klanten oplevert</small></span></a><a class="feat" href="consultancy.html" aria-current="page"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1.2.8 2V16h6v-.4c0-.8.3-1.5.8-2A6 6 0 0 0 12 3z"/><path d="M12 7v3l2 1"/></svg></span><span><b>Consultancy<span class="dd-new">Nieuw</span></b><small>Het brein achter je business: we denken mee over meer boekingen, reserveringen en bestellingen</small></span><em aria-hidden="true">→</em></a></div></li>
+        <li class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="ddPan">Diensten<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-pan" id="ddPan"><a href="./#diensten"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Websites</b><small>Op maat, snel en goed vindbaar</small></span></a><a href="systemen.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span><b>Systemen op maat</b><small>Boekingen, dashboards en planning</small></span></a><a href="branding.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span><b>Branding en drukwerk</b><small>Logo, huisstijl, menukaarten</small></span></a><a href="social-media.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><span><b>Social media</b><small>Content die klanten oplevert</small></span></a><a href="foto-video.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Foto en video</b><small>Fotoshoots, bedrijfsvideo en reels</small></span></a><a class="feat" href="consultancy.html" aria-current="page"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1.2.8 2V16h6v-.4c0-.8.3-1.5.8-2A6 6 0 0 0 12 3z"/><path d="M12 7v3l2 1"/></svg></span><span><b>Consultancy<span class="dd-new">Nieuw</span></b><small>Het brein achter je business: we denken mee over meer boekingen, reserveringen en bestellingen</small></span><em aria-hidden="true">→</em></a></div></li>
         <li><a href="consultancy.html" aria-current="page">Consultancy</a></li>
         <li><a href="pakketten.html">Pakketten</a></li>
         <li><a href="./#werkwijze">Werkwijze</a></li>
@@ -1454,7 +1472,7 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
       </div>
     </nav>
     <div class="sheet" id="sheet" hidden>
-      <a href="./">Home</a><div class="acc"><button class="acc-btn" type="button" aria-expanded="false">Diensten<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button><div class="acc-pan"><div><a href="./#diensten"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Websites</b><small>Op maat, snel en goed vindbaar</small></span></a><a href="systemen.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span><b>Systemen op maat</b><small>Boekingen, dashboards en planning</small></span></a><a href="branding.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span><b>Branding en drukwerk</b><small>Logo, huisstijl, menukaarten</small></span></a><a href="social-media.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><span><b>Social media</b><small>Content die klanten oplevert</small></span></a></div></div></div><a href="consultancy.html" aria-current="page">Consultancy<span class="dd-new">Nieuw</span></a><a href="pakketten.html">Pakketten</a><a href="aanvraag.html">Gratis concept</a><a href="./#werkwijze">Werkwijze</a><a href="werk.html">Ons werk</a><a href="./#vragen">FAQ</a><a class="own-m" href="beheer.php" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Eigenaar inloggen</a>
+      <a href="./">Home</a><div class="acc"><button class="acc-btn" type="button" aria-expanded="false">Diensten<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button><div class="acc-pan"><div><a href="./#diensten"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Websites</b><small>Op maat, snel en goed vindbaar</small></span></a><a href="systemen.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span><b>Systemen op maat</b><small>Boekingen, dashboards en planning</small></span></a><a href="branding.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span><b>Branding en drukwerk</b><small>Logo, huisstijl, menukaarten</small></span></a><a href="social-media.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span><span><b>Social media</b><small>Content die klanten oplevert</small></span></a><a href="foto-video.html"><span class="dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Foto en video</b><small>Fotoshoots, bedrijfsvideo en reels</small></span></a></div></div></div><a href="consultancy.html" aria-current="page">Consultancy<span class="dd-new">Nieuw</span></a><a href="pakketten.html">Pakketten</a><a href="aanvraag.html">Gratis concept</a><a href="./#werkwijze">Werkwijze</a><a href="werk.html">Ons werk</a><a href="./#vragen">FAQ</a><a class="own-m" href="beheer.php" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Eigenaar inloggen</a>
     </div>
   </div>
 </header>
@@ -1469,46 +1487,17 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
         <div class="x-ctas"><a class="btn btn-p" href="https://wa.me/31648377004?text=Hoi%20OctoWebs!%20Ik%20wil%20graag%20dat%20jullie%20meekijken%20naar%20mijn%20merk%20en%20hoe%20ik%20meer%20klanten%20krijg." target="_blank" rel="noopener">Plan een kennismaking</a><a class="btn btn-w" href="#scan">Waar we naar kijken</a></div>
         <ul class="x-points"><li>Merk en uitstraling</li><li>Meer boekingen</li><li>Gevonden worden</li><li>Vaste sparringpartner</li></ul>
       </div>
-      <div class="cx-stage" aria-label="Voorbeeld van een groeiscan">
-        <svg class="cx-net" viewBox="0 0 600 520" aria-hidden="true">
-          <defs><radialGradient id="cxN"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#93ddff"/><stop offset="1" stop-color="#1d8fd8"/></radialGradient></defs>
-          <g class="cx-ln" fill="none" stroke="rgba(29,143,216,.28)" stroke-width="1.4">
-            <path id="cxp1" d="M60 90 C160 60 230 150 300 140"/><path id="cxp2" d="M540 70 C450 90 380 110 300 140"/><path id="cxp3" d="M40 300 C140 280 200 200 300 140"/><path id="cxp4" d="M570 330 C470 300 380 220 300 140"/><path id="cxp5" d="M120 470 C200 400 260 260 300 140"/><path id="cxp6" d="M500 490 C420 420 330 300 300 140"/>
-            <path d="M60 90 C80 180 40 240 40 300"/><path d="M540 70 C580 160 560 260 570 330"/><path d="M120 470 C260 500 380 500 500 490"/>
-          </g>
-          <g fill="url(#cxN)">
-            <circle cx="60" cy="90" r="7"/><circle cx="540" cy="70" r="6"/><circle cx="40" cy="300" r="6"/><circle cx="570" cy="330" r="7"/><circle cx="120" cy="470" r="6"/><circle cx="500" cy="490" r="7"/>
-          </g>
-          <g class="cx-pulse" fill="#fff">
-            <circle r="4"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#cxp1"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="3.8s" begin="-1s" repeatCount="indefinite"><mpath href="#cxp2"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="3.5s" begin="-2s" repeatCount="indefinite"><mpath href="#cxp3"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="4.1s" begin="-.5s" repeatCount="indefinite"><mpath href="#cxp4"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="3.6s" begin="-2.6s" repeatCount="indefinite"><mpath href="#cxp5"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="4.4s" begin="-1.5s" repeatCount="indefinite"><mpath href="#cxp6"/></animateMotion></circle>
-          </g>
-        </svg>
-        <div class="scan" aria-hidden="true">
-          <div class="scan-top"><b>Groeiscan</b><span>Jouw zaak</span><i class="scan-live">Analyse</i></div>
-          <div class="scan-body">
-            <div class="scan-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="val" id="scRing"/></svg><div><b id="scScore">0</b><small>groeikans</small></div></div>
-            <ul class="scan-bars">
-              <li style="--v:.82"><span>Merk en uitstraling</span><i><b></b></i></li>
-              <li style="--v:.58"><span>Website die boekt</span><i><b></b></i></li>
-              <li style="--v:.46"><span>Google en Maps</span><i><b></b></i></li>
-              <li style="--v:.7"><span>Reviews en vertrouwen</span><i><b></b></i></li>
-            </ul>
-            <div class="scan-chart"><small>Boekingen per week <em>voorbeeld</em></small>
-              <svg viewBox="0 0 300 90" preserveAspectRatio="none"><defs><linearGradient id="cxA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52b8ef" stop-opacity=".35"/><stop offset="1" stop-color="#52b8ef" stop-opacity="0"/></linearGradient></defs>
-                <path class="ar" d="M0 78 L40 74 L80 76 L120 64 L160 58 L200 44 L240 34 L300 14 L300 90 L0 90Z" fill="url(#cxA)"/>
-                <path class="ln" d="M0 78 L40 74 L80 76 L120 64 L160 58 L200 44 L240 34 L300 14" fill="none" stroke="#1d8fd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-                <line class="mk" x1="120" y1="0" x2="120" y2="90" stroke="#1d8fd8" stroke-dasharray="3 4" stroke-width="1" vector-effect="non-scaling-stroke"/>
-              </svg>
-              <div class="scan-leg"><span>Voor</span><span>Na ons advies</span></div>
-            </div>
-          </div>
+      <div class="cx-stage br-x" aria-label="Een brein van verbonden punten: het brein achter jouw merk">
+        <canvas id="brain" aria-hidden="true"></canvas>
+        <div class="bx-chips" aria-hidden="true">
+          <span class="bx" style="--x:10%;--y:16%">Merk</span>
+          <span class="bx" style="--x:84%;--y:10%">Website</span>
+          <span class="bx" style="--x:95%;--y:46%">Google</span>
+          <span class="bx" style="--x:86%;--y:80%">Reviews</span>
+          <span class="bx" style="--x:12%;--y:80%">Aanbod</span>
+          <span class="bx" style="--x:3%;--y:52%">Social</span>
         </div>
-        <div class="x-toast cx-tip" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1.2.8 2V16h6v-.4c0-.8.3-1.5.8-2A6 6 0 0 0 12 3z"/></svg></i><div><b id="tipT">Advies</b><span id="tipX">Zet je reserveerknop bovenaan, ook op mobiel.</span></div></div>
+        <div class="x-toast cx-tip" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1.2.8 2V16h6v-.4c0-.8.3-1.5.8-2A6 6 0 0 0 12 3z"/></svg></i><div><b id="tipT">Merk</b><span id="tipX">Past je uitstraling bij de prijs die je vraagt?</span></div></div>
       </div>
     </div>
   </section>
@@ -1582,7 +1571,7 @@ footer h4,.foot h4{font-size:12px!important;letter-spacing:.12em}
   <a href="https://wa.me/31648377004?text=Hoi%20OctoWebs!" target="_blank" rel="noopener" data-social="whatsapp" aria-label="Stuur OctoWebs een WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a>
   <a href="#instagram" data-social="instagram" aria-label="OctoWebs op Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
 </div></div>
-      <div><h4>Diensten</h4><ul><li><a href="./#diensten">Websites op maat</a></li><li><a href="./#diensten">Website optimalisatie</a></li><li><a href="./#diensten">Google SEO</a></li><li><a href="./#diensten">Bedrijfsprofiel</a></li><li><a href="./#diensten">Webshops</a></li><li><a href="systemen.html">Systemen op maat</a></li><li><a href="branding.html">Branding en drukwerk</a></li><li><a href="social-media.html">Social media</a></li><li><a href="consultancy.html">Consultancy</a></li></ul></div>
+      <div><h4>Diensten</h4><ul><li><a href="./#diensten">Websites op maat</a></li><li><a href="./#diensten">Website optimalisatie</a></li><li><a href="./#diensten">Google SEO</a></li><li><a href="./#diensten">Bedrijfsprofiel</a></li><li><a href="./#diensten">Webshops</a></li><li><a href="systemen.html">Systemen op maat</a></li><li><a href="branding.html">Branding en drukwerk</a></li><li><a href="social-media.html">Social media</a></li><li><a href="foto-video.html">Foto en video</a></li><li><a href="consultancy.html">Consultancy</a></li></ul></div>
       <div><h4>Ontdekken</h4><ul><li><a href="pakketten.html">Pakketten</a></li><li><a href="aanvraag.html">Gratis concept</a></li><li><a href="./#werkwijze">Werkwijze</a></li><li><a href="werk.html">Ons werk</a></li><li><a href="./#vragen">Veelgestelde vragen</a></li></ul></div>
       <div><h4>Aan de slag</h4><ul><li><a href="aanvraag.html">Gratis concept aanvragen</a></li><li><a href="https://wa.me/31648377004?text=Hoi%20OctoWebs!%20Ik%20heb%20interesse%20in%20een%20gratis%20conceptwebsite." target="_blank" rel="noopener">WhatsApp 06 48 37 70 04</a></li><li><a href="./">Naar de homepagina</a></li></ul></div>
     </div>
@@ -1734,7 +1723,6 @@ const TIPS = [
   ["Advies", "Laat je populairste gerecht of dienst als eerste zien."]
 ];
 const tip = $(".cx-tip"), tT = $("#tipT"), tX = $("#tipX");
-if (tip && !reduce) { let k = 0; setInterval(() => { tip.classList.add("swap"); setTimeout(() => { k = (k + 1) % TIPS.length; tT.textContent = TIPS[k][0]; tX.textContent = TIPS[k][1]; tip.classList.remove("swap"); }, 380); }, 4200); }
 if (tip) tip.style.animation = "none";
 
 /* statement: woorden lichten op tijdens scrollen */
@@ -1799,6 +1787,146 @@ if (acc) {
 })();
 </script>
 
+
+<script id="brain-js">
+(() => {
+"use strict";
+const cv = document.getElementById("brain"); if (!cv) return;
+const cx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- brein opbouwen uit punten ---- */
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const P = [];
+const fold = (x, y, z) => 1 + .05 * Math.sin(z * 13 + y * 7) * Math.cos(y * 11 - x * 5) + .03 * Math.sin(x * 17 + z * 9);
+// twee hersenhelften
+[-1, 1].forEach(side => {
+  const n = 620;
+  for (let i = 0; i < n; i++) {
+    const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), th = i * 2.39996;
+    let x = Math.cos(th) * r, z = Math.sin(th) * r;
+    if (x * side < 0) x *= .14;                 // platte binnenkant tussen de helften
+    let X = x * .56, Y = y * .74, Z = z * 1.02;
+    const f = fold(X, Y, Z); X *= f; Y *= f; Z *= f;
+    if (Y < -.28) Y = -.28 + (Y + .28) * .5;      // platte onderkant
+    if (Z > .55) Y -= (Z - .55) * .25;            // voorhoofdskwab iets omlaag
+    if (Y < -.2 && Z > -.2 && Z < .45) Y -= .1;   // slaapkwab
+    P.push([X + side * .11, Y + .1, Z, 0]);
+  }
+});
+// kleine hersenen
+for (let i = 0; i < 170; i++) {
+  const y = 1 - 2 * (i + .5) / 170, r = Math.sqrt(1 - y * y), th = i * 2.39996;
+  P.push([Math.cos(th) * r * .44, -.46 + y * .17, -.64 + Math.sin(th) * r * .26, 1]);
+}
+// hersenstam
+for (let i = 0; i < 70; i++) {
+  const t = i / 70, a = i * 2.4;
+  P.push([Math.cos(a) * (.11 - t * .03), -.34 - t * .46, -.26 - t * .12 + Math.sin(a) * (.09 - t * .02), 1]);
+}
+// neuronen binnenin
+for (let i = 0; i < 90; i++) {
+  const side = i % 2 ? 1 : -1;
+  P.push([side * (.12 + rnd() * .32), -.15 + rnd() * .62, -.7 + rnd() * 1.4, 2]);
+}
+const N = P.length, E = [], NB = P.map(() => []);
+for (let i = 0; i < N; i++) {
+  const d = [];
+  for (let j = 0; j < N; j++) if (j !== i) { const dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], dz = P[i][2] - P[j][2]; d.push([dx * dx + dy * dy + dz * dz, j]); }
+  d.sort((a, b) => a[0] - b[0]);
+  const k = P[i][3] === 2 ? 4 : 3;
+  for (let m = 0; m < k; m++) { const j = d[m][1]; if (d[m][0] < .07 && !NB[i].includes(j)) { NB[i].push(j); NB[j].push(i); E.push([i, j]); } }
+}
+
+/* ---- signalen ---- */
+const pulses = [];
+const spawn = (from, n) => { for (let k = 0; k < n; k++) { const nb = NB[from]; if (!nb.length) return; pulses.push({ a: from, b: nb[(rnd() * nb.length) | 0], t: 0, s: .018 + rnd() * .02, life: 10 + (rnd() * 10 | 0) }); } };
+for (let i = 0; i < 26; i++) spawn((rnd() * N) | 0, 1);
+
+/* ---- labels en adviezen ---- */
+const chips = [...document.querySelectorAll(".bx")], tT = document.getElementById("tipT"), tX = document.getElementById("tipX"), tip = document.querySelector(".cx-tip");
+const TIP = {
+  Merk: "Past je uitstraling bij de prijs die je vraagt?",
+  Website: "Staat je reserveer- of bestelknop altijd in beeld?",
+  Google: "Sta je bovenaan als iemand in jouw buurt zoekt?",
+  Reviews: "Reageer je op elke review, ook op de kritische?",
+  Aanbod: "Welke actie vult je rustige momenten?",
+  Social: "Leiden je posts naar een boeking of bestelling?"
+};
+let ci = 0, flash = 0;
+const fire = () => {
+  chips.forEach((c, i) => c.classList.toggle("on", i === ci));
+  const name = chips[ci].textContent.trim();
+  if (tip) { tip.classList.add("swap"); setTimeout(() => { tT.textContent = name; tX.textContent = TIP[name]; tip.classList.remove("swap"); }, 300); }
+  spawn((rnd() * N) | 0, 14); flash = 1;
+  ci = (ci + 1) % chips.length;
+};
+
+/* ---- tekenen ---- */
+let w = 0, h = 0, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0, drag = null, rotOff = 0;
+const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); const r = cv.getBoundingClientRect(); w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr; };
+new ResizeObserver(size).observe(cv); size();
+cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width - .5; tmy = (e.clientY - r.top) / r.height - .5; if (drag !== null) { rotOff += (e.clientX - drag) * .008; drag = e.clientX; } });
+cv.addEventListener("pointerleave", () => { tmx = tmy = 0; drag = null; });
+cv.addEventListener("pointerdown", e => { drag = e.clientX; cv.style.cursor = "grabbing"; });
+addEventListener("pointerup", () => { drag = null; cv.style.cursor = ""; });
+
+const proj = new Array(N);
+const draw = t => {
+  mx += (tmx - mx) * .06; my += (tmy - my) * .06;
+  const ay = 1.15 + Math.sin(t * .00028) * .6 + mx * .7 + rotOff, ax = -.12 + my * .4;
+  const ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax);
+  const S = Math.min(w, h * 1.1) * .46, ox = w / 2, oy = h * .47;
+  for (let i = 0; i < N; i++) {
+    const [x, y, z] = P[i];
+    const X = x * ca + z * sa, Z = -x * sa + z * ca, Y = y * cb - Z * sb, Z2 = y * sb + Z * cb;
+    const k = 3.4 / (3.4 - Z2);
+    proj[i] = [ox + X * S * k, oy - Y * S * k, Z2];
+  }
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
+  cx.lineWidth = .8;
+  for (const [i, j] of E) {
+    const a = proj[i], b = proj[j], z = (a[2] + b[2]) / 2;
+    cx.strokeStyle = `rgba(29,143,216,${.07 + (z + 1) * .16})`;
+    cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke();
+  }
+  for (let i = 0; i < N; i++) {
+    const p = proj[i], z = (p[2] + 1) / 2, kind = P[i][3];
+    cx.fillStyle = kind === 2 ? `rgba(82,184,239,${.35 + z * .5})` : `rgba(20,98,155,${.25 + z * .6})`;
+    cx.beginPath(); cx.arc(p[0], p[1], (kind === 2 ? 1.8 : 1.1) + z * 1.1, 0, 6.3); cx.fill();
+  }
+  // signalen
+  cx.globalCompositeOperation = "lighter";
+  for (let k = pulses.length - 1; k >= 0; k--) {
+    const q = pulses[k];
+    if (!reduce) q.t += q.s;
+    if (q.t >= 1) {
+      q.life--; const nb = NB[q.b];
+      if (q.life <= 0 || !nb.length) { pulses.splice(k, 1); if (pulses.length < 26) spawn((rnd() * N) | 0, 1); continue; }
+      q.a = q.b; q.b = nb[(rnd() * nb.length) | 0]; q.t = 0; if (P[q.b][3] === 1 && rnd() < .7) q.life = 0;
+    }
+    const a = proj[q.a], b = proj[q.b], x = a[0] + (b[0] - a[0]) * q.t, y = a[1] + (b[1] - a[1]) * q.t;
+    cx.strokeStyle = "rgba(147,221,255,.55)"; cx.lineWidth = 1.4;
+    cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(x, y); cx.stroke();
+    const g = cx.createRadialGradient(x, y, 0, x, y, 8);
+    g.addColorStop(0, "rgba(255,255,255,.85)"); g.addColorStop(.35, "rgba(147,221,255,.45)"); g.addColorStop(1, "rgba(82,184,239,0)");
+    cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, 8, 0, 6.3); cx.fill();
+  }
+  if (flash > 0) {
+    const g = cx.createRadialGradient(ox, oy, 0, ox, oy, S * 1.1);
+    g.addColorStop(0, `rgba(147,221,255,${flash * .16})`); g.addColorStop(1, "rgba(147,221,255,0)");
+    cx.fillStyle = g; cx.fillRect(0, 0, w, h); flash = Math.max(0, flash - .02);
+  }
+  cx.globalCompositeOperation = "source-over";
+};
+
+let vis = true, raf = 0;
+const loop = t => { draw(t); raf = vis ? requestAnimationFrame(loop) : 0; };
+new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf && !reduce) raf = requestAnimationFrame(loop); }).observe(cv);
+if (reduce) { draw(0); chips[0].classList.add("on"); }
+else { raf = requestAnimationFrame(loop); fire(); setInterval(fire, 3000); }
+})();
+</script>
 
 <script id="ow-menu-js">
 (()=>{
