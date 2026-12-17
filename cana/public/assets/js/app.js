@@ -16,36 +16,25 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.reveal').forEach((el) => io.observe(el));
   if (fine && !reduce) $$('[data-tilt]').forEach((el) => {
+    el.addEventListener('pointerenter', () => { el.style.animation = 'none'; });
     el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; el.style.transform = `rotateX(${-y * 8}deg) rotateY(${x * 12}deg)`; });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; el.style.animation = ''; });
   });
 
-  // ---------- hero: CANA in 3D, gelaagde bogen en gouden glinstering ----------
-  const hero = $('[data-hero]'), arches = $('[data-arches]'), emboss = $('[data-emboss]'), canvas = $('[data-glow]');
-  if (hero && arches) {
-    let px = 0, py = 0, cx = 0, cy = 0, visible = true;
-    const t0 = performance.now(), floats = $$('.float', hero);
-    if (fine) hero.addEventListener('pointermove', (e) => { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
-    const ctx = canvas?.getContext('2d');
-    let W = 0, H = 0, dots = [];
-    const size = () => { if (!ctx) return; const d = Math.min(devicePixelRatio, 2); W = canvas.width = canvas.offsetWidth * d; H = canvas.height = canvas.offsetHeight * d; dots = Array.from({ length: Math.round(Math.min(60, W / 26)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.4 + 0.4) * d, s: Math.random() * 0.25 + 0.05, p: Math.random() * 6 })); };
-    size(); addEventListener('resize', size);
-    const frame = (t) => {
-      if (visible) {
-        const idle = reduce ? 0 : Math.sin((t - t0) / 2600) * 0.25, sp = Math.min(scrollY / innerHeight, 1);
-        cx += (px - cx) * 0.06; cy += (py - cy) * 0.06;
-        arches.style.setProperty('--ry', `${-18 + (cx + idle) * 30}deg`); arches.style.setProperty('--rx', `${4 - cy * 12 + sp * 10}deg`);
-        emboss?.style.setProperty('--ery', `${14 + (cx + idle) * 22}deg`); emboss?.style.setProperty('--erx', `${8 - cy * 12}deg`); emboss?.style.setProperty('--sheen', `${40 - (cx + idle) * 80}%`);
-        floats.forEach((f) => { const d = +f.dataset.depth; f.style.setProperty('--x', `${cx * d * -0.5}px`); f.style.setProperty('--y', `${cy * d * -0.4 - sp * d * 0.8}px`); });
-        if (ctx && !reduce) {
-          ctx.clearRect(0, 0, W, H);
-          for (const d of dots) { d.y -= d.s; if (d.y < -10) { d.y = H + 10; d.x = Math.random() * W; } ctx.beginPath(); ctx.fillStyle = `rgba(200,173,127,${0.2 + 0.3 * Math.sin(t / 900 + d.p)})`; ctx.arc(d.x + Math.sin(t / 2000 + d.p) * 8, d.y, d.r, 0, 7); ctx.fill(); }
-        }
-      }
-      if (!reduce) requestAnimationFrame(frame);
+  // ---------- hero: zwaaien, glanzen en zweven gebeurt in CSS; met een muis stuur je de bogen en CANA bij ----------
+  const hero = $('[data-hero]'), arches = $('[data-arches]'), emboss = $('[data-emboss]');
+  if (hero && arches && fine && !reduce) {
+    let px = 0, py = 0, cx = 0, cy = 0, raf = 0;
+    const floats = $$('.float', hero);
+    const step = () => {
+      cx += (px - cx) * 0.08; cy += (py - cy) * 0.08;
+      arches.style.setProperty('--ry', `${-18 + cx * 40}deg`); arches.style.setProperty('--rx', `${4 - cy * 14}deg`);
+      emboss?.style.setProperty('--ery', `${14 + cx * 34}deg`); emboss?.style.setProperty('--erx', `${8 - cy * 14}deg`); emboss?.style.setProperty('--sheen', `${40 - cx * 110}%`);
+      floats.forEach((f) => { const d = +f.dataset.depth; f.style.setProperty('--x', `${cx * d * -0.5}px`); f.style.setProperty('--y', `${cy * d * -0.4}px`); });
+      raf = Math.abs(px - cx) + Math.abs(py - cy) > 0.001 ? requestAnimationFrame(step) : 0;
     };
-    if (reduce) frame(0); else requestAnimationFrame(frame);
+    hero.addEventListener('pointermove', (e) => { hero.classList.add('is-live'); px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; if (!raf) raf = requestAnimationFrame(step); });
+    hero.addEventListener('pointerleave', () => { hero.classList.remove('is-live'); arches.removeAttribute('style'); emboss?.removeAttribute('style'); });
   }
 
   // ---------- tabs ----------
@@ -63,11 +52,9 @@
 
   // ---------- photobooth: 3D en eigen startscherm ----------
   const booth = $('[data-booth]'), bStage = $('[data-booth-stage]'), bf = $('[data-booth-form]');
-  if (booth) {
-    let bx = 0, by = 0, cbx = 0, cby = 0, on = false;
-    if (fine) bStage.addEventListener('pointermove', (e) => { const r = bStage.getBoundingClientRect(); bx = (e.clientX - r.left) / r.width - 0.5; by = (e.clientY - r.top) / r.height - 0.5; });
-    const spin = (t) => { if (!on) return; const idle = Math.sin(t / 2400) * 0.35; cbx += (bx - cbx) * 0.07; cby += (by - cby) * 0.07; booth.style.setProperty('--by', `${-24 + (cbx + idle) * 50}deg`); booth.style.setProperty('--bx', `${4 - cby * 14}deg`); requestAnimationFrame(spin); };
-    if (!reduce) new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) requestAnimationFrame(spin); }).observe(bStage);
+  if (booth && fine && !reduce) {
+    bStage.addEventListener('pointermove', (e) => { const r = bStage.getBoundingClientRect(); booth.classList.add('is-live'); booth.style.setProperty('--by', `${-24 + ((e.clientX - r.left) / r.width - 0.5) * 70}deg`); booth.style.setProperty('--bx', `${4 - ((e.clientY - r.top) / r.height - 0.5) * 16}deg`); });
+    bStage.addEventListener('pointerleave', () => { booth.classList.remove('is-live'); booth.style.removeProperty('--by'); booth.style.removeProperty('--bx'); });
   }
   bf?.addEventListener('input', () => {
     const n = bf.bname.value.trim() || 'Jouw naam', o = bf.bocc.value.trim() || 'jouw feest';

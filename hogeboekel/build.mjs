@@ -91,7 +91,7 @@ const nav = `<a class="skip" href="#main">Naar de inhoud</a>
 </header>`;
 
 const hero = `<section class="hero" id="top" data-hero aria-labelledby="hero-h">
-  <canvas class="glow" data-glow aria-hidden="true"></canvas>
+  <div class="sparks" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--s:${2 + (i % 3)}px;--t:${9 + (i * 7) % 11}s;--dl:-${(i * 13) % 17}s"></i>`).join('')}</div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="eyebrow">HogeBoekel Events · Enschede</p>
@@ -101,7 +101,7 @@ const hero = `<section class="hero" id="top" data-hero aria-labelledby="hero-h">
       <div class="hero__cta"><a class="btn btn--gold" href="#datum">${I.cal}<span>Is onze datum vrij?</span></a><a class="btn btn--ghost" href="#zalen"><span>Bekijk de zalen</span>${I.arrow}</a></div>
     </div>
     <div class="carousel" data-carousel>
-      <div class="carousel__ring" data-ring>${HALLS.map((h, i) => `<a class="card3d" href="#zalen" data-go="${h.id}" style="--i:${i}"><img src="${img(h.img)}" alt="" width="640" height="750"><span class="card3d__l"><b>${h.n}</b>${h.t}</span></a>`).join('')}</div>
+      <div class="carousel__tilt" data-ctilt><div class="carousel__ring" data-ring>${HALLS.map((h, i) => `<a class="card3d" href="#zalen" data-go="${h.id}" style="--i:${i}"><img src="${img(h.img)}" alt="" width="640" height="750"><span class="card3d__l"><b>${h.n}</b>${h.t}</span></a>`).join('')}</div></div>
       <span class="carousel__floor" aria-hidden="true"></span>
     </div>
   </div>

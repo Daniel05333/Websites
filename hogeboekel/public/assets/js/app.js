@@ -18,39 +18,23 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.reveal').forEach((el) => io.observe(el));
   if (fine && !reduce) $$('[data-tilt]').forEach((el) => {
+    el.addEventListener('pointerenter', () => { el.style.animation = 'none'; });
     el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; el.style.transform = `rotateX(${-y * 8}deg) rotateY(${x * 12}deg)`; });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; el.style.animation = ''; });
   });
 
-  // ---------- hero: HB in 3D, draaiende zalencarrousel en gouden glinstering ----------
-  const hero = $('[data-hero]'), ring = $('[data-ring]'), emboss = $('[data-emboss]'), canvas = $('[data-glow]');
-  if (hero && ring) {
-    let px = 0, py = 0, cx = 0, cy = 0, visible = true, spin = 0, last = performance.now();
-    if (fine) hero.addEventListener('pointermove', (e) => { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
-    let hover = false;
-    ring.addEventListener('pointerenter', () => { hover = true; }); ring.addEventListener('pointerleave', () => { hover = false; });
-    ring.addEventListener('focusin', (e) => { const i = +e.target.closest('.card3d').style.getPropertyValue('--i'); spin = -i * 90; });
-    const ctx = canvas?.getContext('2d');
-    let W = 0, H = 0, dots = [];
-    const size = () => { if (!ctx) return; const d = Math.min(devicePixelRatio, 2); W = canvas.width = canvas.offsetWidth * d; H = canvas.height = canvas.offsetHeight * d; dots = Array.from({ length: Math.round(Math.min(70, W / 24)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.5 + 0.4) * d, s: Math.random() * 0.3 + 0.05, p: Math.random() * 6 })); };
-    size(); addEventListener('resize', size);
-    const frame = (t) => {
-      const dt = Math.min(t - last, 50); last = t;
-      if (visible) {
-        if (!reduce && !hover) spin -= dt * 0.012;
-        cx += (px - cx) * 0.06; cy += (py - cy) * 0.06;
-        ring.style.setProperty('--ry', `${spin + cx * 40}deg`); ring.style.setProperty('--rx', `${-6 - cy * 10}deg`);
-        const idle = reduce ? 0 : Math.sin(t / 2600) * 0.25;
-        emboss?.style.setProperty('--ery', `${16 + (cx + idle) * 24}deg`); emboss?.style.setProperty('--erx', `${8 - cy * 14}deg`); emboss?.style.setProperty('--sheen', `${40 - (cx + idle) * 90}%`);
-        if (ctx && !reduce) {
-          ctx.clearRect(0, 0, W, H);
-          for (const d of dots) { d.y -= d.s; if (d.y < -10) { d.y = H + 10; d.x = Math.random() * W; } ctx.beginPath(); ctx.fillStyle = `rgba(222,186,112,${0.18 + 0.32 * Math.sin(t / 900 + d.p)})`; ctx.arc(d.x + Math.sin(t / 2000 + d.p) * 8, d.y, d.r, 0, 7); ctx.fill(); }
-        }
-      }
-      if (!reduce) requestAnimationFrame(frame);
+  // ---------- hero: draaien en glanzen gebeurt in CSS; met een muis stuur je HB en de carrousel bij ----------
+  const hero = $('[data-hero]'), ctilt = $('[data-ctilt]'), emboss = $('[data-emboss]');
+  if (hero && fine && !reduce) {
+    let px = 0, py = 0, cx = 0, cy = 0, raf = 0;
+    const step = () => {
+      cx += (px - cx) * 0.08; cy += (py - cy) * 0.08;
+      ctilt?.style.setProperty('--ty', `${cx * 40}deg`); ctilt?.style.setProperty('--rx', `${-8 - cy * 14}deg`);
+      emboss?.style.setProperty('--ery', `${16 + cx * 46}deg`); emboss?.style.setProperty('--erx', `${8 - cy * 18}deg`); emboss?.style.setProperty('--sheen', `${40 - cx * 120}%`);
+      raf = Math.abs(px - cx) + Math.abs(py - cy) > 0.001 ? requestAnimationFrame(step) : 0;
     };
-    if (reduce) frame(performance.now()); else requestAnimationFrame(frame);
+    hero.addEventListener('pointermove', (e) => { hero.classList.add('is-live'); px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; if (!raf) raf = requestAnimationFrame(step); });
+    hero.addEventListener('pointerleave', () => { hero.classList.remove('is-live'); emboss?.removeAttribute('style'); });
   }
 
   // ---------- zalen: tabs en fotowissel ----------
@@ -92,8 +76,9 @@
     if (tick()) setInterval(tick, 1000);
     const tStage = $('[data-ticket-stage]'), ticket = $('[data-ticket]');
     if (fine && !reduce && tStage) {
+      tStage.addEventListener('pointerenter', () => ticket.classList.add('is-live'));
       tStage.addEventListener('pointermove', (e) => { const r = ticket.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; ticket.style.setProperty('--ty', `${x * 26}deg`); ticket.style.setProperty('--tx', `${-y * 18}deg`); ticket.style.setProperty('--shine', `${60 - x * 120}%`); });
-      tStage.addEventListener('pointerleave', () => { ticket.style.removeProperty('--ty'); ticket.style.removeProperty('--tx'); ticket.style.removeProperty('--shine'); });
+      tStage.addEventListener('pointerleave', () => { ticket.classList.remove('is-live'); ticket.style.removeProperty('--ty'); ticket.style.removeProperty('--tx'); ticket.style.removeProperty('--shine'); });
     }
   }
   const icsDownload = (name, title, startD, mins, desc) => {

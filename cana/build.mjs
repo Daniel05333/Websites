@@ -93,7 +93,7 @@ const hero = `<section class="hero" id="top" data-hero aria-labelledby="hero-h">
     <figure class="float f1" data-depth="90"><img src="${img('arch-floral-baptism')}" alt="" width="640" height="723"></figure>
     <figure class="float f2" data-depth="140"><img src="${img('dessert-cups')}" alt="" width="640" height="723"></figure>
     <figure class="float f3" data-depth="60"><img src="${img('booth-party')}" alt="" width="720" height="935"></figure>
-    <canvas class="glow" data-glow></canvas>
+    <div class="sparks">${Array.from({ length: 26 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--s:${2 + (i % 3)}px;--t:${9 + (i * 7) % 11}s;--dl:-${(i * 13) % 17}s"></i>`).join('')}</div>
   </div>
   <div class="wrap hero__copy">
     <h1 class="hero__h" id="hero-h"><span class="hero__logo" data-emboss>${Array.from({ length: 10 }, (_, i) => `<span class="emb" style="--z:${i}" aria-hidden="true">CANA</span>`).join('')}<span class="emb emb--top">CANA</span></span><span class="hero__m">Moments</span></h1>
