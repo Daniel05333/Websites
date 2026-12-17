@@ -9,7 +9,7 @@ if (count(get_included_files()) === 1) { http_response_code(404); exit; }
 const OW_MELDING_EMAIL = 'octowebsnl@gmail.com';
 
 // Je inlogcode, versleuteld opgeslagen (niet de code zelf). Wijzig je code via beheer.php → Code wijzigen.
-const OW_CODE_HASH = '$2y$10$NZY9fK8Rsr..V48kB.muvuU1JVXyXJVtSNjq/wfozxuBNLCWT8mzq';
+const OW_CODE_HASH = '$2y$10$oteKUV9qpH9bt6FDJBx6Q.d11mXenm0T7hHNRPU90eb5zGgwL71hu';
 /* ──────────────────────────────────────────────────────────────── */
 
 const OW_DATA_DIR = __DIR__ . '/octowebs-data';
