@@ -51,7 +51,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
 
 console.log('Interactie');
 {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, acceptDownloads: true });
   const page = await ctx.newPage();
   await page.clock.setFixedTime(new Date('2026-12-18T12:00:00'));
   await page.goto(base + '/', { waitUntil: 'networkidle' });
@@ -62,7 +62,7 @@ console.log('Interactie');
     if (emb < 9 || tips !== 7 || logo < 1 || bg !== 'rgb(255, 255, 255)') throw new Error(`${emb} ${tips} ${logo} ${bg}`);
   });
   await check('3D-effecten lopen vanzelf (CSS), zonder muis', async () => {
-    const snap = () => page.evaluate(() => ['.fan', '.hero__logo', '.badge svg', '.menu', '.phone'].map((s) => getComputedStyle(document.querySelector(s)).transform));
+    const snap = () => page.evaluate(() => ['.fan', '.hero__logo', '.badge svg', '.menu', '.appt'].map((s) => getComputedStyle(document.querySelector(s)).transform));
     const a = await snap(); await page.waitForTimeout(900); const b = await snap();
     const still = a.filter((x, i) => x === b[i]);
     if (still.length) throw new Error(`stil: ${still.length}`);
@@ -91,36 +91,77 @@ console.log('Interactie');
     await page.locator('[data-plan="voetspa-30"]').click({ force: true });
     if (!(await page.locator('input[name=treat][value=voetspa-30]').isChecked())) throw new Error('plan');
   });
-  await check('afspraak: zonder naam een melding, geen WhatsApp', async () => {
+  await check('boeken: zonder dag een melding', async () => {
     await page.locator('[data-send]').click();
-    const e = await page.locator('[data-error]').textContent(), n = await page.evaluate(() => window.__o.length);
-    if (!e.includes('naam') || n) throw new Error(`${e} ${n}`);
+    const e = await page.locator('[data-error]').textContent();
+    if (!e.includes('dag')) throw new Error(e);
   });
-  await check('afspraak: prijs telt live op met extra\'s en versiering', async () => {
+  await check('boeken: prijs en duur tellen live op met extra\'s en versiering', async () => {
     await page.locator('input[name=treat][value=biab-new] + span').click({ force: true });
     await page.locator('input[name=extra][value=french] + span').click({ force: true });
-    await page.locator('[data-vs="1"]').click(); await page.locator('[data-vs="1"]').click(); await page.locator('[data-vs="1"]').click();
-    const t = await page.locator('[data-total]').textContent();
-    if (t !== '€66,-') throw new Error(t);
+    for (let i = 0; i < 3; i++) await page.locator('[data-vs="1"]').click();
+    const t = await page.locator('[data-total]').textContent(), d = await page.locator('[data-a-dur]').textContent();
+    if (t !== '€66,-' || d !== '1 uur 54 min') throw new Error(`${t} ${d}`);
   });
-  await check('bericht-voorbeeld in de WhatsApp-telefoon werkt live mee', async () => {
-    await page.locator('[name=date]').fill('2027-01-08'); await page.locator('.chip', { hasText: 'Middag' }).click({ force: true });
-    await page.locator('[name=name]').fill('Test Klant'); await page.locator('[name=note]').fill('kort square'); await page.locator('.chk', { hasText: 'eerst' }).click({ force: true });
-    const b = await page.locator('[data-bubble]').textContent();
-    for (const x of ['Nieuwe set biab (€50,-)', 'French tip (+€10,-)', 'Versiering 3 nagels (+€6,-)', 'Totaal: €66,-', 'vrijdag 8 januari, middag', 'Naam: Test Klant', 'kort square', 'voor het eerst']) if (!b.includes(x)) throw new Error(`mist ${x}: ${b}`);
+  await check('agenda: verleden, dicht en vrije plekken per dag', async () => {
+    const sm = async (d) => page.locator(`.day[data-date="${d}"] small`).textContent();
+    const mon = await sm('2026-12-14'), sun = await sm('2026-12-20'), sat = await sm('2026-12-19');
+    if (mon !== 'voorbij' || sun !== 'dicht' || !/vrij/.test(sat)) throw new Error(`${mon} ${sun} ${sat}`);
   });
-  await check('"zo snel mogelijk" zet de datum uit', async () => {
-    await page.locator('.chk', { hasText: 'snel' }).click({ force: true });
-    const dis = await page.locator('[name=date]').isDisabled(), b = await page.locator('[data-bubble]').textContent();
-    if (!dis || !b.includes('zo snel mogelijk')) throw new Error(b);
-    await page.locator('.chk', { hasText: 'snel' }).click({ force: true });
+  await check('tijden passen in de openingstijden met de duur van de behandeling', async () => {
+    await page.locator('.day[data-date="2026-12-19"]').click();
+    const times = await page.locator('.slot').evaluateAll((b) => b.map((x) => x.dataset.time));
+    const mm = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+    if (!times.length || times.some((t) => mm(t) + 114 > 17 * 60 || mm(t) < 9 * 60)) throw new Error(times.join());
   });
-  await check('versturen opent WhatsApp naar het juiste nummer met het hele bericht', async () => {
-    await page.locator('[data-send]').click();
-    const u = await page.evaluate(() => window.__o[0]);
-    if (!u?.startsWith('https://wa.me/31616532861?text=')) throw new Error(u);
-    const txt = decodeURIComponent(u.split('text=')[1]);
-    if (!txt.includes('Nieuwe set biab') || !txt.includes('Totaal: €66,-') || !txt.includes('Test Klant')) throw new Error(txt);
+  await check('vandaag: geen tijden binnen 2 uur', async () => {
+    await page.locator('.day[data-date="2026-12-18"]').click({ force: true });
+    const times = await page.locator('.slot').evaluateAll((b) => b.map((x) => x.dataset.time));
+    if (times.some((t) => t < '14:00')) throw new Error(times.join());
+  });
+  await check('langere behandeling: gekozen tijd vervalt als hij niet meer past', async () => {
+    await page.locator('[data-wk="1"]').click();
+    await page.locator('.day[data-date="2026-12-22"]').click();
+    const last = await page.locator('.slot').last().getAttribute('data-time');
+    await page.locator(`.slot[data-time="${last}"]`).click();
+    await page.locator('input[name=extra][value=verwijderen] + span').click({ force: true });
+    const t = await page.locator('[data-a-time]').textContent();
+    await page.locator('input[name=extra][value=verwijderen] + span').click({ force: true });
+    if (t !== '–') throw new Error(t);
+  });
+  let ref, slot;
+  await check('boeken: direct bevestigd met nummer, zonder DM of WhatsApp', async () => {
+    slot = await page.locator('.slot').first().getAttribute('data-time');
+    await page.locator(`.slot[data-time="${slot}"]`).click();
+    await page.locator('[name=name]').fill('Test Klant'); await page.locator('[name=phone]').fill('0612345678'); await page.locator('[name=email]').fill('t@example.nl');
+    await page.locator('[name=note]').fill('kort square'); await page.locator('.chk', { hasText: 'eerst' }).click({ force: true });
+    await page.locator('[data-send]').click(); await page.waitForTimeout(400);
+    ref = await page.locator('[data-d-ref]').textContent();
+    const s = await page.locator('[data-d-sum]').textContent(), n = await page.evaluate(() => window.__o.length);
+    for (const x of ['Nieuwe set biab', 'French tip', 'Versiering 3 nagels', 'dinsdag 22 december', slot, '€66,-', 'Zonstraat 36']) if (!s.includes(x)) throw new Error(`mist ${x}: ${s}`);
+    if (!/^OMN-/.test(ref) || n) throw new Error(`${ref} ${n}`);
+  });
+  await check('bevestiging: .ics voor de agenda', async () => {
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-ics]').click()]);
+    const txt = await (await import('node:fs/promises')).readFile(await dl.path(), 'utf8');
+    if (!txt.includes(`DTSTART:20261222T${slot.replace(':', '')}00`)) throw new Error(txt.slice(0, 200));
+  });
+  await check('geboekte tijd is daarna niet meer vrij; agenda achter de schermen', async () => {
+    await page.locator('[data-backstage] summary').click();
+    const t = await page.locator('[data-inbox]').textContent();
+    await page.locator('[data-again]').click();
+    await page.locator('input[name=treat][value=biab-new] + span').click({ force: true });
+    await page.locator('.day[data-date="2026-12-22"]').click();
+    const still = await page.locator(`.slot[data-time="${slot}"]`).count();
+    if (!t.includes('Test Klant') || !t.includes(ref) || !t.includes('nieuwe klant') || still) throw new Error(`${t} ${still}`);
+  });
+  await check('annuleren maakt de tijd weer vrij', async () => {
+    await page.locator('.slot').first().click();
+    await page.locator('[name=name]').fill('Ann Uleer'); await page.locator('[name=phone]').fill('0612345678'); await page.locator('[name=email]').fill('a@example.nl');
+    await page.locator('[data-send]').click(); await page.waitForTimeout(300);
+    await page.locator('[data-cancel]').click();
+    const h = await page.locator('.done__h').textContent(), t = await page.locator('[data-inbox]').textContent();
+    if (!h.includes('geannuleerd') || !t.includes('geannuleerd')) throw new Error(`${h} ${t}`);
   });
   await check('footer: adres, WhatsApp en Instagram', async () => {
     const h = await page.locator('.foot nav a').evaluateAll((as) => as.map((a) => a.href).join(' '));
@@ -134,8 +175,8 @@ console.log('Zonder JavaScript en met minder beweging');
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  await check('zonder JS: prijslijst, resultaten en WhatsApp-knop werken', async () => {
-    if ((await page.locator('.pl__list li').count()) !== 18 || !(await page.locator('.nojs-only').isVisible()) || (await page.locator('.wki:visible').count()) !== 24) throw new Error('nojs');
+  await check('zonder JS: prijslijst, resultaten en contact zichtbaar', async () => {
+    if ((await page.locator('.pl__list li').count()) !== 18 || (await page.locator('.wki:visible').count()) !== 24 || !(await page.locator('.foot a[href*="wa.me"]').isVisible())) throw new Error('nojs');
   });
   await ctx.close();
   const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });

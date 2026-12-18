@@ -4,25 +4,27 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 
 const site = { instagram: 'ohmynailsnl', wa: '31616532861', telNice: '06 16 53 28 61', address: 'Zonstraat 36, Enschede', since: 2014 };
+// CONCEPT: openingstijden en behandelduur zijn een aanname tot ze uit haar boekingsapp zijn overgenomen.
+const HOURS = { 2: ['09:00', '18:00'], 3: ['09:00', '18:00'], 4: ['09:00', '21:00'], 5: ['09:00', '18:00'], 6: ['09:00', '17:00'] }; // 0 = zondag
 const HANDEN = [
-  { id: 'acryl-new', n: 'Nieuwe set acryl', p: 55, cat: 'acryl' },
-  { id: 'hardgel-new', n: 'Nieuwe set hardgel', p: 60, cat: 'hardgel' },
-  { id: 'biab-new', n: 'Nieuwe set biab', p: 50, cat: 'biab' },
-  { id: 'acryl-fill', n: 'Bijvullen acryl', p: 50, cat: 'acryl' },
-  { id: 'hardgel-fill', n: 'Bijvullen hardgel', p: 55, cat: 'hardgel' },
-  { id: 'japanese-mani', n: 'Japanese Manicure', p: 40, d: 'Natuurlijke glans voor de nagels incl. Manicure + Massage met verzorgende creme' },
-  { id: 'handspa', n: 'Handspa', p: 35, d: 'Handbadje met heerlijke scrub en masker incl. Manicure + Massage met verzorgende creme' },
+  { id: 'acryl-new', m: 120, n: 'Nieuwe set acryl', p: 55, cat: 'acryl' },
+  { id: 'hardgel-new', m: 120, n: 'Nieuwe set hardgel', p: 60, cat: 'hardgel' },
+  { id: 'biab-new', m: 90, n: 'Nieuwe set biab', p: 50, cat: 'biab' },
+  { id: 'acryl-fill', m: 90, n: 'Bijvullen acryl', p: 50, cat: 'acryl' },
+  { id: 'hardgel-fill', m: 90, n: 'Bijvullen hardgel', p: 55, cat: 'hardgel' },
+  { id: 'japanese-mani', m: 45, n: 'Japanese Manicure', p: 40, d: 'Natuurlijke glans voor de nagels incl. Manicure + Massage met verzorgende creme' },
+  { id: 'handspa', m: 45, n: 'Handspa', p: 35, d: 'Handbadje met heerlijke scrub en masker incl. Manicure + Massage met verzorgende creme' },
 ];
 const VOETEN = [
-  { id: 'biab-feet', n: 'Biab', p: 50, cat: 'biab', full: 'Biab (voeten)' },
-  { id: 'gellak-feet', n: 'Gellak', p: 45, full: 'Gellak (voeten)' },
-  { id: 'japanese-pedi', n: 'Japanese Pedicure', p: 50, d: 'Natuurlijke glans voor de teennagels incl. Pedicure + Massage met verzorgende creme' },
-  { id: 'voetspa-30', n: 'Voetspa 30 min', p: 40, cat: 'voetspa', d: 'Ontspannende voetspa op bed met waterval incl. Reiniging, Scrub, Voet massage en verzorgende creme' },
-  { id: 'voetspa-60', n: 'Voetspa deluxe 60 min', p: 55, cat: 'voetspa', d: 'Ontspannende voetspa op bed met waterval incl. Reiniging, Scrub, Masker, Voet en Kuit massage en verzorgende creme' },
+  { id: 'biab-feet', m: 75, n: 'Biab', p: 50, cat: 'biab', full: 'Biab (voeten)' },
+  { id: 'gellak-feet', m: 60, n: 'Gellak', p: 45, full: 'Gellak (voeten)' },
+  { id: 'japanese-pedi', m: 60, n: 'Japanese Pedicure', p: 50, d: 'Natuurlijke glans voor de teennagels incl. Pedicure + Massage met verzorgende creme' },
+  { id: 'voetspa-30', m: 30, n: 'Voetspa 30 min', p: 40, cat: 'voetspa', d: 'Ontspannende voetspa op bed met waterval incl. Reiniging, Scrub, Voet massage en verzorgende creme' },
+  { id: 'voetspa-60', m: 60, n: 'Voetspa deluxe 60 min', p: 55, cat: 'voetspa', d: 'Ontspannende voetspa op bed met waterval incl. Reiniging, Scrub, Masker, Voet en Kuit massage en verzorgende creme' },
 ];
 const EXTRAS = [
-  { id: 'french', n: '+ French tip', p: 10 }, { id: 'babyboom', n: '+ Babyboom', p: 10 }, { id: 'gellak', n: '+ Gellak', p: 10 },
-  { id: 'vorm', n: 'Vorm correctie', p: 5 }, { id: 'versiering', n: 'Versiering per nagel', p: 2, per: true }, { id: 'verwijderen', n: 'Nagels verwijderen', p: 15 },
+  { id: 'french', m: 15, n: '+ French tip', p: 10 }, { id: 'babyboom', m: 15, n: '+ Babyboom', p: 10 }, { id: 'gellak', m: 15, n: '+ Gellak', p: 10 },
+  { id: 'vorm', m: 10, n: 'Vorm correctie', p: 5 }, { id: 'versiering', m: 3, n: 'Versiering per nagel', p: 2, per: true }, { id: 'verwijderen', m: 20, n: 'Nagels verwijderen', p: 15 },
 ];
 const CATS = [
   { id: 'acryl', n: 'Acryl', s: 'Sterk, strak en in elke vorm en lengte: van kort en square tot lang almond.', img: 'french-classic', rows: ['acryl-new', 'acryl-fill'] },
@@ -53,7 +55,8 @@ const I = {
   ig: S(`<rect x="3" y="3" width="18" height="18" rx="5" ${st}/><circle cx="12" cy="12" r="4.2" ${st}/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/>`),
   wa: S(`<path d="M4 20l1.2-4A8 8 0 1 1 8 18.8Z" ${st}/><path d="M9 9.5c.3 2 2 3.8 4.4 4.6l1.2-1.2 1.9.9c-.2 1.1-1 1.7-2 1.7C11 15.5 8.4 13 8.4 10.5c0-1 .6-1.8 1.7-2l.9 1.9Z" fill="currentColor"/>`),
   pin: S(`<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" ${st}/><circle cx="12" cy="9.5" r="2.5" ${st}/>`),
-  check: S(`<path d="m5 12.5 4.2 4.2L19 7" ${st}/>`),
+  check: S(`<path d="m5 12.5 4.2 4.2L19 7" ${st}/>`), arrowL: S(`<path d="M19 12H5m6 6-6-6 6-6" ${st}/>`),
+  cal: S(`<rect x="3.5" y="5" width="17" height="15" rx="2" ${st}/><path d="M3.5 10h17M8 3v4M16 3v4" ${st}/>`),
   spark: S('<path fill="currentColor" d="M12 2.5c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7Z"/>'),
   minus: S(`<path d="M5 12h14" ${st}/>`), plus: S(`<path d="M12 5v14M5 12h14" ${st}/>`),
 };
@@ -81,7 +84,7 @@ const nav = `<a class="skip" href="#main">Naar de inhoud</a>
   <div class="wrap nav__in">
     <a class="nav__logo" href="#top">${logo('logo--sm')}</a>
     <nav class="nav__links" aria-label="Hoofdmenu"><a href="#behandelingen">Behandelingen</a><a href="#prijzen">Prijslijst</a><a href="#werk">Resultaten</a></nav>
-    <a class="btn btn--dark btn--sm" href="#afspraak">${I.wa}<span>Afspraak maken</span></a>
+    <a class="btn btn--dark btn--sm" href="#afspraak">${I.cal}<span>Boek online</span></a>
   </div>
 </header>`;
 
@@ -90,8 +93,8 @@ const hero = `<section class="hero" id="top" aria-labelledby="hero-h">
     <div class="hero__copy">
       <p class="eyebrow">Nagelstudio · Zonstraat 36, Enschede</p>
       <h1 class="hero__h" id="hero-h"><span class="hero__logo" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<span class="emb" style="--z:${i}">O<small>h</small> M<small>y</small> <b>Nails</b></span>`).join('')}<span class="emb emb--top">O<small>h</small> M<small>y</small> <b>Nails</b></span></span><span class="sr">Oh My Nails</span><span class="hero__s">Acryl | Biab | Hardgel | Voetspa</span></h1>
-      <p class="hero__lead">Nail artist sinds ${site.since}. Strakke sets in acryl, BIAB en hardgel, en een voetspa op bed met waterval. Kies je behandeling, zie direct de prijs en stuur je afspraak in één tik via WhatsApp.</p>
-      <div class="hero__cta"><a class="btn btn--dark" href="#afspraak">${I.wa}<span>Maak een afspraak</span></a><a class="btn btn--line" href="#prijzen"><span>Bekijk de prijslijst</span>${I.arrow}</a></div>
+      <p class="hero__lead">Nail artist sinds ${site.since}. Strakke sets in acryl, BIAB en hardgel, en een voetspa op bed met waterval. Kies je behandeling, zie direct de prijs en boek direct een vrije tijd in de agenda.</p>
+      <div class="hero__cta"><a class="btn btn--dark" href="#afspraak">${I.cal}<span>Boek een afspraak</span></a><a class="btn btn--line" href="#prijzen"><span>Bekijk de prijslijst</span>${I.arrow}</a></div>
     </div>
     <div class="fan-stage" aria-hidden="true">
       <div class="fan" data-fan>${TIPS.map(([k], i) => `<span class="tip tip--${k}" style="--i:${i - 3}"><i></i></span>`).join('')}</div>
@@ -105,13 +108,13 @@ const hero = `<section class="hero" id="top" aria-labelledby="hero-h">
 const cats = `<section class="section bh" id="behandelingen" aria-labelledby="bh-h">
   <div class="wrap">
     <div class="head reveal"><p class="eyebrow">Behandelingen</p><h2 class="title" id="bh-h">Acryl, BIAB, hardgel <em>en voetspa.</em></h2>
-    <p class="lead">Vier specialiteiten, elk met een eigen prijs. Tik op "Plan dit" en je afspraak staat al half klaar.</p></div>
+    <p class="lead">Vier specialiteiten, elk met een eigen prijs. Tik op "Boek dit" en je afspraak staat al half klaar.</p></div>
     <ul class="cats">${CATS.map((c, i) => `<li class="cat reveal" style="--d:${i}" id="cat-${c.id}">
       <div class="cat__card" data-tilt>
         <figure><img src="${img(c.img)}" alt="${c.n} bij Oh My Nails" width="560" height="740" loading="lazy"></figure>
         <div class="cat__b"><p class="cat__no">0${i + 1}</p><h3>${c.n}</h3><p>${c.s}</p>
           <dl class="cat__p">${c.rows.map((r) => `<div><dt>${ALL[r].full ?? ALL[r].n}</dt><dd>${eur(ALL[r].p)}</dd></div>`).join('')}</dl>
-          <a class="btn btn--line btn--sm" href="#afspraak" data-plan="${c.rows[0]}">${I.wa}<span>Plan dit</span></a></div>
+          <a class="btn btn--line btn--sm" href="#afspraak" data-plan="${c.rows[0]}">${I.cal}<span>Boek dit</span></a></div>
       </div></li>`).join('')}</ul>
   </div>
 </section>`;
@@ -121,7 +124,7 @@ const prices = `<section class="section pl" id="prijzen" aria-labelledby="pl-h">
   <div class="wrap pl__grid">
     <div class="pl__copy reveal"><p class="eyebrow eyebrow--l">Prijslijst</p><h2 class="title title--l" id="pl-h">Alles op <em>één kaart.</em></h2>
     <p class="lead lead--l">Dezelfde prijzen als in de studio. Geen verrassingen achteraf: wat je hier ziet, is wat je betaalt.</p>
-    <a class="btn btn--light" href="#afspraak">${I.wa}<span>Stel je afspraak samen</span></a></div>
+    <a class="btn btn--light" href="#afspraak">${I.cal}<span>Boek je afspraak</span></a></div>
     <div class="menu-stage"><article class="menu" data-tilt>
       <header class="menu__h">${logo('logo--md')}</header>
       <h3 class="menu__t"><span>Handen</span></h3><ul class="pl__list">${HANDEN.map(row).join('')}</ul>
@@ -146,40 +149,57 @@ const work = `<section class="section wk" id="werk" aria-labelledby="wk-h">
   </div>
 </section>`;
 
-const opt = (t, name, type = 'radio') => `<label class="opt"><input type="${type}" name="${name}" value="${t.id}" data-price="${t.p}"><span><b>${t.full ?? t.n}</b><em>${type === 'checkbox' ? '+' : ''}${eur(t.p)}${t.per ? ' p/nagel' : ''}</em></span></label>`;
+const mins = (m) => (m >= 60 ? `${Math.floor(m / 60)} uur${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
+const opt = (t, name, type = 'radio') => `<label class="opt"><input type="${type}" name="${name}" value="${t.id}" data-price="${t.p}"><span><b>${t.full ?? t.n}<small>${type === 'checkbox' ? '+' : ''}${t.per ? `${t.m} min p/nagel` : mins(t.m)}</small></b><em>${type === 'checkbox' ? '+' : ''}${eur(t.p)}${t.per ? ' p/nagel' : ''}</em></span></label>`;
 const book = `<section class="section bk" id="afspraak" aria-labelledby="bk-h">
   <div class="wrap">
-    <div class="head reveal"><p class="eyebrow">Afspraak</p><h2 class="title" id="bk-h">Stel je afspraak samen, <em>verstuur via WhatsApp.</em></h2>
-    <p class="lead">Kies je behandeling en extra's, je voorkeursdag en dagdeel. Je ziet direct de prijs en je bericht. Eén tik en het staat in de WhatsApp van Oh My Nails.</p></div>
+    <div class="head reveal"><p class="eyebrow">Online boeken</p><h2 class="title" id="bk-h">Boek direct, <em>op je eigen moment.</em></h2>
+    <p class="lead">Kies je behandeling en extra's, zie meteen prijs en duur, en pak een vrije tijd in de agenda. Je afspraak staat direct vast, zonder eerst te DM'en.</p></div>
     <div class="bk__grid">
-      <form class="bf" data-book action="${wa}" target="_blank" novalidate>
+      <form class="bf" id="bf" data-book novalidate>
         <fieldset class="field"><legend><span class="step">1</span>Behandeling</legend>
           <p class="grp">Handen</p><div class="opts">${HANDEN.map((t) => opt(t, 'treat')).join('')}</div>
           <p class="grp">Voeten</p><div class="opts">${VOETEN.map((t) => opt(t, 'treat')).join('')}</div></fieldset>
         <fieldset class="field"><legend><span class="step">2</span>Extra's <small>(optioneel)</small></legend>
           <div class="opts opts--x">${EXTRAS.filter((x) => !x.per).map((t) => opt(t, 'extra', 'checkbox')).join('')}
           <div class="qty"><span class="qty__l" id="vs-l"><b>Versiering</b> <em>€2,- per nagel</em></span><div class="qty__c" role="group" aria-labelledby="vs-l"><button type="button" class="round" data-vs="-1" aria-label="Eén nagel minder">${I.minus}</button><output data-vs-out aria-live="polite">0</output><button type="button" class="round" data-vs="1" aria-label="Eén nagel meer">${I.plus}</button></div><input type="hidden" name="versiering" value="0"></div></div></fieldset>
-        <fieldset class="field"><legend><span class="step">3</span>Wanneer</legend>
-          <div class="row"><label class="sub"><span>Voorkeursdag</span><input type="date" name="date" data-date></label>
-          <div class="sub"><span id="dd-l">Dagdeel</span><div class="chips" role="radiogroup" aria-labelledby="dd-l">${['Ochtend', 'Middag', 'Avond', 'Maakt niet uit'].map((d, i) => `<label class="chip"><input type="radio" name="part" value="${d}"${i === 3 ? ' checked' : ''}><span>${d}</span></label>`).join('')}</div></div></div>
-          <label class="chk"><input type="checkbox" name="asap"><span>Zo snel mogelijk, dag maakt niet uit</span></label></fieldset>
-        <fieldset class="field"><legend><span class="step">4</span>Jij</legend>
-          <div class="row"><label class="sub"><span>Naam</span><input name="name" autocomplete="name" required></label><label class="sub"><span>Opmerking <small>(optioneel)</small></span><input name="note" placeholder="bijv. kort square, nude"></label></div>
+        <fieldset class="field"><legend><span class="step">3</span>Dag en tijd</legend>
+          <div class="days" data-days role="radiogroup" aria-label="Kies een dag"><p class="fine">De agenda laadt met JavaScript.</p></div>
+          <div class="days__nav"><button type="button" class="round" data-wk="-1" aria-label="Vorige week">${I.arrowL}</button><span data-wk-l aria-live="polite"></span><button type="button" class="round" data-wk="1" aria-label="Volgende week">${I.arrow}</button></div>
+          <div class="slots" data-slots role="radiogroup" aria-label="Kies een tijd"><p class="fine" data-slots-msg>Kies eerst je behandeling en een dag.</p></div>
+          <input type="hidden" name="date"><input type="hidden" name="time"></fieldset>
+        <fieldset class="field"><legend><span class="step">4</span>Jouw gegevens</legend>
+          <div class="row"><label class="sub"><span>Naam</span><input name="name" autocomplete="name" required></label><label class="sub"><span>Telefoon</span><input name="phone" type="tel" autocomplete="tel" required></label></div>
+          <div class="row"><label class="sub"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label><label class="sub"><span>Opmerking <small>(optioneel)</small></span><input name="note" placeholder="bijv. kort square, nude"></label></div>
           <label class="chk"><input type="checkbox" name="first"><span>Ik kom voor het eerst</span></label></fieldset>
         <p class="error" data-error role="alert"></p>
-        <noscript><p class="fine">Zonder JavaScript opent de knop gewoon WhatsApp. Typ dan zelf je behandeling en voorkeursdag.</p></noscript>
+        <noscript><p class="fine">Online boeken werkt met JavaScript. Je kunt ook een afspraak maken via <a href="${wa}">WhatsApp</a>.</p></noscript>
       </form>
-      <aside class="phone-stage" aria-label="Je afspraak en bericht">
-        <div class="phone" data-phone>
-          <div class="phone__top"><img src="${img('logo')}" alt="" width="40" height="40"><div><b>Oh My Nails</b><small>WhatsApp · ${site.telNice}</small></div></div>
-          <div class="phone__chat"><p class="bubble" data-bubble>Hoi Oh My Nails! Ik wil graag een afspraak maken.</p><p class="phone__meta">Bericht wordt verstuurd vanuit jouw WhatsApp</p></div>
-        </div>
-        <div class="total"><p><span>Totaal</span><b data-total>€0,-</b></p><p class="total__s" data-total-s>Kies een behandeling</p></div>
-        <button class="btn btn--wa btn--wide" type="submit" form="bf" data-send>${I.wa}<span>Verstuur via WhatsApp</span></button>
-        <a class="btn btn--wa btn--wide nojs-only" href="${wa}" target="_blank" rel="noopener">${I.wa}<span>Open WhatsApp</span></a>
-        <p class="fine">Oh My Nails bevestigt je tijd in WhatsApp. Afspraak verzetten? Stuur gewoon een berichtje terug.</p>
+      <aside class="side" aria-label="Je afspraak">
+        <div class="card-stage"><article class="appt" data-appt>
+          <header class="appt__h">${logo()}<span class="appt__k">Afspraak</span></header>
+          <p class="appt__t" data-a-treat>Kies een behandeling</p>
+          <p class="appt__x" data-a-extras></p>
+          <div class="appt__when"><div><span>Datum</span><b data-a-date>–</b></div><div><span>Tijd</span><b data-a-time>–</b></div><div><span>Duur</span><b data-a-dur>–</b></div></div>
+          <p class="appt__tot"><span>Totaal</span><b data-total>€0,-</b></p>
+          <p class="appt__addr">${I.pin}${site.address}</p>
+        </article></div>
+        <button class="btn btn--dark btn--wide" type="submit" form="bf" data-send>${I.check}<span>Bevestig mijn afspraak</span></button>
+        <p class="fine">Betalen doe je in de studio. Verzetten of annuleren kan tot 24 uur van tevoren. Liever even appen? <a href="${wa}" target="_blank" rel="noopener">WhatsApp</a></p>
       </aside>
+      <div class="done" data-done hidden tabindex="-1">
+        <div class="seal" aria-hidden="true">${I.check}</div>
+        <p class="eyebrow eyebrow--c">Afspraak bevestigd</p>
+        <h3 class="done__h">Tot dan, <span data-d-name></span>!</h3>
+        <p class="done__ref">Afspraaknummer <b data-d-ref></b></p>
+        <dl class="sum" data-d-sum></dl>
+        <p class="fine">Je krijgt een bevestiging per e-mail en een herinnering de dag ervoor.</p>
+        <div class="done__act"><button type="button" class="btn btn--dark" data-ics>${I.cal}<span>Zet in mijn agenda</span></button><button type="button" class="btn btn--line" data-cancel><span>Afspraak annuleren</span></button><button type="button" class="btn btn--line" data-again><span>Nog een afspraak</span></button></div>
+      </div>
     </div>
+    <details class="backstage reveal" data-backstage><summary>${I.spark}<span>Kijkje achter de schermen: zo ziet Oh My Nails haar agenda</span></summary>
+      <div class="backstage__in"><p class="fine">In de live-versie ziet Oh My Nails hier elke boeking met behandeling, extra's, duur en contactgegevens. Ze kan een dag blokkeren of een afspraak verzetten.</p><ul class="inbox" data-inbox><li class="inbox__empty">Nog geen boekingen in deze demo. Boek hierboven een afspraak.</li></ul></div>
+    </details>
   </div>
 </section>`;
 
@@ -188,8 +208,8 @@ const footer = `<footer class="foot"><div class="wrap foot__in"><img src="${img(
   <nav aria-label="Contact"><a href="${maps}" target="_blank" rel="noopener">${I.pin}${site.address}</a><a href="${wa}" target="_blank" rel="noopener">${I.wa}${site.telNice}</a><a href="${ig}" target="_blank" rel="noopener">${I.ig}@${site.instagram}</a></nav>
   <p class="foot__fine">© ${new Date().getFullYear()} Oh My Nails · Concept · Geen cookies, geen trackers.</p></div></footer>`;
 
-const data = { wa: site.wa, items: Object.fromEntries([...HANDEN, ...VOETEN, ...EXTRAS].map((t) => [t.id, { n: t.full ?? t.n.replace(/^\+ /, ''), p: t.p }])) };
-const index = `${head('Oh My Nails · Acryl, BIAB, hardgel en voetspa in Enschede', 'Oh My Nails, nagelstudio aan de Zonstraat 36 in Enschede. Nail artist sinds 2014: acryl, BIAB, hardgel en voetspa. Bekijk de prijzen en maak direct een afspraak via WhatsApp.')}
+const data = { wa: site.wa, hours: HOURS, place: site.address, items: Object.fromEntries([...HANDEN, ...VOETEN, ...EXTRAS].map((t) => [t.id, { n: t.full ?? t.n.replace(/^\+ /, ''), p: t.p, m: t.m }])) };
+const index = `${head('Oh My Nails · Acryl, BIAB, hardgel en voetspa in Enschede', 'Oh My Nails, nagelstudio aan de Zonstraat 36 in Enschede. Nail artist sinds 2014: acryl, BIAB, hardgel en voetspa. Bekijk de prijzen en boek direct online een afspraak.')}
 <body>
 ${nav}
 <main id="main">
@@ -209,7 +229,7 @@ ${footer}
 await rm('public', { recursive: true, force: true });
 await mkdir('public', { recursive: true });
 await cp('assets', 'public/assets', { recursive: true });
-await writeFile('public/index.html', index.replace('data-book action', 'id="bf" data-book action'));
+await writeFile('public/index.html', index);
 await writeFile('public/404.html', `${head('Pagina niet gevonden · Oh My Nails', 'Deze pagina bestaat niet.')}<body><main class="lost">${logo('logo--lg')}<h1 class="title">Deze pagina <em>bestaat niet.</em></h1><a class="btn btn--dark" href="/"><span>Naar de homepage</span></a></main></body></html>\n`);
 await writeFile('public/robots.txt', 'User-agent: *\nDisallow: /\n');
 console.log('public/ gebouwd (concept: noindex)');
