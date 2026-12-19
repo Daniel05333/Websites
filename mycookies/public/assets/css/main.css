@@ -305,7 +305,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .foot nav a:hover { color: var(--caramel-l); }
 .foot__fine { font-size: 13px; color: var(--muted-l); }
 
-.toast { position: fixed; left: 50%; bottom: 22px; z-index: 90; transform: translate(-50%, 200%); visibility: hidden; background: var(--choc); color: var(--cream); padding: 12px 20px; border-radius: 99px; font-size: 14.5px; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5); transition: transform .45s var(--ease), visibility .45s; max-width: calc(100vw - 32px); text-align: center; }
+.toast { pointer-events: none; position: fixed; left: 50%; bottom: 22px; z-index: 90; transform: translate(-50%, 200%); visibility: hidden; background: var(--choc); color: var(--cream); padding: 12px 20px; border-radius: 99px; font-size: 14.5px; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5); transition: transform .45s var(--ease), visibility .45s; max-width: calc(100vw - 32px); text-align: center; }
 .toast.is-on { transform: translate(-50%, 0); visibility: visible; }
 .lost { min-height: 100svh; display: grid; place-items: center; align-content: center; gap: 24px; text-align: center; padding: 24px; }
 .lost img { border-radius: 50%; }
