@@ -1663,7 +1663,7 @@ readColors();
 /* ── aanvraagformulier ── */
 /* Later koppelen aan de mail: zet hier de webhook-URL van bijvoorbeeld Make, Zapier of Formspree.
    Op je eigen domein stuurt de pagina elke aanvraag dan ook als POST (JSON) naar dit adres. */
-const MAIL_WEBHOOK = "";
+const MAIL_WEBHOOK = "aanvraag-opslaan.php";
 const WA_NR = "31648377004";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.3l3 3 6-6.3"/></svg>';
@@ -1673,7 +1673,7 @@ const OPTS = {
   doelen: [["Meer aanvragen of offerteverzoeken"], ["Meer telefoontjes of afspraken"], ["Beter gevonden worden in Google"], ["Professioneler en betrouwbaarder overkomen"], ["Duidelijker uitleggen wat we doen"], ["Producten, afspraken of reserveringen online verkopen"]],
   start: [["Zo snel mogelijk"], ["Binnen één tot twee maanden"], ["Binnen drie tot zes maanden"], ["Ik ben me nog aan het oriënteren"]],
   budget: [["€0 tot €500"], ["€500 tot €1.000"], ["€1.000 tot €2.000"], ["€2.000 of meer"], ["Weet ik nog niet", "We denken met je mee"]],
-  pakket: [["Starter", "Een strakke website die laat zien wie je bent"], ["Business", "Gevonden worden in Google, in jouw regio"], ["Premium", "Alles geregeld: verkopen, boeken en groeien"], ["Weet ik nog niet", "We denken met je mee"]],
+  pakket: [["Start", "Complete website op maat met boekingssysteem"], ["Professional", "Meer zichtbaarheid, branding en Google"], ["Premium", "Alles-in-één: verkopen, systemen en groei"], ["Weet ik nog niet", "We denken met je mee"]],
   contact: [["Bel me"], ["App me via WhatsApp"]],
 };
 const LABELS = ["Je situatie", "Je bedrijf", "Je doel", "Planning en budget", "Je gegevens"];
@@ -1690,6 +1690,7 @@ const HEAD = {
 const blank = () => ({ probleem: "", bedrijf: "", website: "", plaats: "", branche: "", doelen: [], start: "", pakket: "", budget: "", contact: "Bel me", naam: "", tel: "", email: "" });
 let S = blank(), step = 1;
 try { const d = JSON.parse(localStorage.getItem("ow-aanvraag") || "null"); if (d && typeof d === "object") S = { ...S, ...d.S }; } catch (e) {}
+try { const qp = new URLSearchParams(location.search).get("pakket"); if (["Start", "Professional", "Premium"].includes(qp)) S.pakket = qp; } catch (e) {}
 const saveDraft = () => { try { localStorage.setItem("ow-aanvraag", JSON.stringify({ S })); } catch (e) {} };
 
 /* tegels opbouwen */
@@ -1795,6 +1796,7 @@ const summary = () => [
   S.website ? `Huidige website: ${S.website}` : "",
   `Situatie: ${S.probleem}`,
   `Doel: ${S.doelen.join(", ")}`,
+  S.pakket ? `Pakket: ${S.pakket}` : "",
   `Starten: ${S.start}`,
   `Budget: ${S.budget}`,
   `Naam: ${S.naam}`,
@@ -1811,8 +1813,8 @@ const submit = async () => {
   const lead = { ...S, doelen: [...S.doelen], bron: "Aanvraagpagina", status: "nieuw", createdAt: new Date().toISOString() };
   let saved = false;
   try { const db = await Promise.race([dbP, new Promise(r => setTimeout(() => r(null), 6000))]); const user = await userP, uid = user ? await user.id() : null; if (db && uid) { await db.collection("aanvragen").doc(uid).set(lead); saved = true; } } catch (e) { saved = false; }
-  if (MAIL_WEBHOOK) { try { await fetch(MAIL_WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }); saved = true; } catch (e) {} }
-  $("#recap").innerHTML = [["Bedrijf", S.bedrijf + (S.plaats ? `, ${S.plaats}` : "")], ["Branche", S.branche], ["Doel", S.doelen.join(", ")], ["Budget", S.budget], ["Starten", S.start], ["Contact", `${S.contact === "Bel me" ? "Bellen" : "WhatsApp"} · ${S.tel}`]].map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+  if (MAIL_WEBHOOK) { try { const res = await fetch(MAIL_WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }); if (res.ok) saved = true; } catch (e) {} }
+  $("#recap").innerHTML = [["Bedrijf", S.bedrijf + (S.plaats ? `, ${S.plaats}` : "")], ["Branche", S.branche], ["Doel", S.doelen.join(", ")], ["Pakket", S.pakket], ["Budget", S.budget], ["Starten", S.start], ["Contact", `${S.contact === "Bel me" ? "Bellen" : "WhatsApp"} · ${S.tel}`]].filter(([, b]) => b).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
   $("#waSend").href = `https://wa.me/${WA_NR}?text=${encodeURIComponent(summary())}`;
   if (saved) {
     $("#doneH").innerHTML = 'Aanvraag ontvangen<span class="dot">.</span>';

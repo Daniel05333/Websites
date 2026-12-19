@@ -29,6 +29,7 @@ $lead = [
     'probleem' => ow_clean($in['probleem'] ?? '', 160),
     'doelen'   => array_values(array_filter(array_map(fn($d) => ow_clean($d, 120), is_array($in['doelen'] ?? null) ? array_slice($in['doelen'], 0, 4) : []))),
     'start'    => ow_clean($in['start'] ?? '', 80),
+    'pakket'   => ow_clean($in['pakket'] ?? '', 80),
     'budget'   => ow_clean($in['budget'] ?? '', 80),
     'contact'  => ow_clean($in['contact'] ?? '', 40),
     'naam'     => ow_clean($in['naam'] ?? '', 120),
@@ -57,6 +58,7 @@ if (ow_melding_email() !== '') {
         . "Bedrijf: {$lead['bedrijf']}" . ($lead['plaats'] ? " ({$lead['plaats']})" : '') . "\n"
         . "Naam: {$lead['naam']}\nTelefoon: {$lead['tel']}\nE-mail: {$lead['email']}\n"
         . "Branche: {$lead['branche']}\nSituatie: {$lead['probleem']}\nDoel: " . implode(', ', $lead['doelen']) . "\n"
+        . ($lead['pakket'] ? "Pakket: {$lead['pakket']}\n" : '')
         . "Starten: {$lead['start']}\nBudget: {$lead['budget']}\nContact via: {$lead['contact']}\n";
     ow_mail(ow_melding_email(), 'Nieuwe aanvraag: ' . $lead['bedrijf'], $tekst, $lead['email']);
 }
