@@ -5,3 +5,7 @@ tools/preview/shots/
 *.log
 preview-static/
 dist/
+
+# Klant- en portaaldata (nooit in git)
+octowebs/octowebs-data/
+octowebs-maandelijks/octowebs-data/

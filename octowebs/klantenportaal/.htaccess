@@ -1,0 +1,17 @@
+# Klantenportaal — nette URL's zonder .php (optioneel; werkt ook zonder mod_rewrite).
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /klantenportaal/
+  # Laat /klantenportaal/inloggen werken als /klantenportaal/inloggen.php bestaat.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteRule ^(.+?)/?$ $1.php [L]
+</IfModule>
+
+# Veiligheid: dit mapniveau mag geen directory-listing tonen.
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
