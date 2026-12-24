@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctoWebs — Websites die klanten opleveren | Enschede</title>
+<meta name="description" content="OctoWebs ontwerpt en bouwt websites voor ondernemers die meer klanten, boekingen en reserveringen willen. Je ziet eerst gratis een concept — geen verplichting, de website is van jou.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon-48.png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fb; --card:#fff; --card-2:#f8f9fd; --ink:#0b1220; --ink-2:#384155; --mute:#6b7488; --faint:#9aa2b3;
+  --line:#e2e6ef; --line-2:#d3d9e6; --accent:#0b7ff2; --accent-deep:#0566d6; --accent-soft:#e7f1fe; --accent-ink:#fff;
+  --ok:#1f9d55; --ok-bg:#e7f6ec;
+  --f-serif:"Newsreader",Georgia,serif; --f-sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1); --shadow:0 0 0 1px var(--line),0 24px 50px -30px rgba(16,40,90,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;font-family:var(--f-serif);font-weight:500;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+.it{font-style:italic;color:var(--accent)} .dot{color:var(--accent)}
+a{color:var(--accent-deep);text-decoration:none}
+p{margin:.5em 0}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.eyebrow.pin::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lead{color:var(--ink-2);font-size:clamp(1.02rem,1.4vw,1.18rem);max-width:38rem}
+.small{font-size:13px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:15px 26px;font:700 15px/1 var(--f-sans);cursor:pointer;border:0;text-decoration:none;transition:transform .18s var(--ease),box-shadow .3s,background .2s;white-space:nowrap}
+.btn-p{background:var(--accent);color:#fff;box-shadow:0 14px 30px -12px rgba(11,127,242,.6)}
+.btn-p:hover{background:var(--accent-deep);transform:translateY(-2px)}
+.btn-w{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn-w:hover{background:var(--card-2);transform:translateY(-2px)}
+.btn.lg{padding:17px 30px;font-size:16px}
+.btn svg{width:18px;height:18px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(245,246,251,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:18px}
+.logo img{width:30px;height:30px;border-radius:8px}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.nav-right .tel{color:var(--ink-2);font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:7px}
+.nav-right .tel svg{width:17px;height:17px;color:var(--accent)}
+
+/* reassurance chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}
+.chips span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.chips span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--ok-bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231f9d55' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.3l3 3 6-6.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;flex:none}
+
+/* hero */
+.hero{padding:clamp(34px,6vw,72px) 0 clamp(30px,5vw,56px)}
+.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);margin:16px 0 0}
+.hero .lead{margin-top:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.resp{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:600;color:var(--accent-deep);background:var(--accent-soft);padding:7px 13px;border-radius:999px}
+.resp b{font-weight:800}
+
+/* hero visual */
+.shot{position:relative}
+.frame{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff;transform:rotate(-1.4deg)}
+.frame .cap{display:flex;gap:6px;padding:11px 14px;background:#f1f3f8;border-bottom:1px solid var(--line)}
+.frame .cap i{width:11px;height:11px;border-radius:50%;background:#d6dbe6}
+.frame img{display:block;width:100%;height:auto}
+.badge-float{position:absolute;left:-14px;bottom:-16px;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px 15px;display:flex;align-items:center;gap:11px;transform:rotate(-1.4deg)}
+.badge-float .ava{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent-soft)}
+.badge-float b{display:block;font-size:14px} .badge-float span{font-size:12px;color:var(--mute)}
+
+/* social proof band */
+.proof{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.proof .lbl{text-align:center;color:var(--mute);font-size:13px;font-weight:600;margin-bottom:16px}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.logos a{display:block;border-radius:11px;overflow:hidden;box-shadow:0 0 0 1px var(--line);width:168px;height:104px;background:#fff;transition:transform .2s,box-shadow .3s}
+.logos a:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--accent),0 16px 30px -22px rgba(16,40,90,.5)}
+.logos img{width:100%;height:100%;object-fit:cover}
+
+/* sectie */
+section.blk{padding:clamp(44px,6vw,80px) 0}
+.head{max-width:40rem}
+.head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-top:12px}
+.head.center{margin-inline:auto;text-align:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:34px}
+.vp{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:26px}
+.vp .ic{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent-deep);margin-bottom:14px}
+.vp .ic svg{width:24px;height:24px}
+.vp h3{font-family:var(--f-sans);font-weight:700;font-size:18px;letter-spacing:-.01em}
+.vp p{color:var(--ink-2);font-size:14.5px;margin-top:6px}
+
+/* stappen */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px;counter-reset:s}
+.step{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:24px;position:relative}
+.step b.n{font:800 13px/1 var(--f-mono);color:var(--accent-deep);background:var(--accent-soft);padding:6px 10px;border-radius:999px}
+.step h3{font-family:var(--f-sans);font-weight:700;font-size:17px;margin-top:14px}
+.step p{color:var(--ink-2);font-size:14px;margin-top:6px}
+
+/* portfolio */
+.port{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:34px}
+.pcard{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.pcard img{display:block;width:100%;height:210px;object-fit:cover;object-position:top}
+.pcard .pb{padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.pcard .pb b{font-size:15px} .pcard .pb span{font-size:12.5px;color:var(--mute)}
+
+/* grote CTA */
+.cta{background:linear-gradient(170deg,#0b1220,#13213d);color:#fff;border-radius:26px;padding:clamp(30px,5vw,54px);box-shadow:0 30px 60px -30px rgba(11,18,32,.6)}
+.cta h2{color:#fff;font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.cta .it{color:#7fc0ff}
+.cta p{color:#b9c3d6;max-width:34rem}
+.cta-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.cta-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px}
+.cta-card h3{font-family:var(--f-sans);color:#fff;font-weight:700;font-size:18px}
+.cta-card p{color:#aeb9cc;font-size:14px;margin:6px 0 16px}
+.cta-card .btn{width:100%}
+.cta-foot{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;color:#aeb9cc;font-size:13.5px}
+.cta-foot a{color:#fff;font-weight:600}
+.cta-foot .tel{display:inline-flex;align-items:center;gap:7px}
+
+/* faq */
+.faq{max-width:760px;margin:34px auto 0;display:grid;gap:10px}
+.faq details{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:4px 18px}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:15.5px;padding:16px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:700;font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq p{color:var(--ink-2);font-size:14.5px;margin:0 0 16px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--mute);font-size:13.5px}
+footer .fb{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+
+/* sticky mobiele CTA-balk */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px;display:none;gap:10px}
+.sticky .btn{flex:1;padding:13px}
+.sticky .btn-w{box-shadow:inset 0 0 0 1.5px var(--line-2)}
+
+@media(max-width:860px){
+  .hero-g{grid-template-columns:1fr} .shot{order:-1;max-width:460px}
+  .cta-cards{grid-template-columns:1fr}
+  .nav-right .tel span{display:none}
+  .sticky{display:flex}
+  footer{padding-bottom:84px}
+}
+@media(max-width:520px){ .nav-right .btn{padding:12px 16px;font-size:14px} .logo span small{display:none} }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="./"><img src="img/ow-mark-ijs-licht.png" alt="">OctoWebs</a>
+  <div class="nav-right">
+    <a class="tel" href="tel:+31648377004"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>06 48 37 70 04</span></a>
+    <a class="btn btn-p" href="aanvraag.html">Gratis concept</a>
+  </div>
+</div></header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero"><div class="wrap hero-g">
+    <div>
+      <span class="eyebrow pin">Webdesign · Google · Online groei</span>
+      <h1>Een website die <span class="it">klanten oplevert</span> — je ziet 'm eerst gratis.</h1>
+      <p class="lead">OctoWebs ontwerpt en bouwt websites voor ondernemers. Mooi, doordacht en gemaakt om gevonden te worden, zodat er meer klanten, boekingen en reserveringen binnenkomen. Je ziet eerst een gratis concept van je nieuwe site — daarna beslis jij pas.</p>
+      <div class="ctas">
+        <a class="btn btn-p lg" href="aanvraag.html">Vraag je gratis concept aan</a>
+        <a class="btn btn-w lg" href="gesprek-plannen.html">Plan een gesprek</a>
+      </div>
+      <div class="resp"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Reactie binnen <b>1 werkdag</b> · persoonlijk</div>
+      <div class="chips"><span>Gratis conceptwebsite</span><span>Geen verplichting</span><span>De website is van jou</span><span>Lanceerdag staat vast</span></div>
+    </div>
+    <div class="shot">
+      <div class="frame"><div class="cap"><i></i><i></i><i></i></div><img src="img/portfolio/thessaloniki-hero.webp" alt="Voorbeeld van een door OctoWebs gebouwde website" loading="eager"></div>
+      <div class="badge-float"><img class="ava" src="img/ceo.webp" alt="Daniël, OctoWebs"><div><b>We denken met je mee</b><span>Eén vast aanspreekpunt</span></div></div>
+    </div>
+  </div></section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="proof"><div class="wrap">
+    <div class="lbl">Al gebouwd voor ondernemers in o.a. transport, horeca, autoverhuur en dienstverlening</div>
+    <div class="logos">
+      <a href="werk.html"><img src="img/portfolio/delivermetransport-hero.webp" alt="DeliverMeTransport" loading="lazy"></a>
+      <a href="werk.html"><img src="img/portfolio/thessaloniki-hero.webp" alt="Thessaloniki" loading="lazy"></a>
+      <a href="werk.html"><img src="img/portfolio/asautoverhuur-hero.webp" alt="AS Autoverhuur" loading="lazy"></a>
+      <a href="werk.html"><img src="img/portfolio/camel-hero.webp" alt="Camel" loading="lazy"></a>
+      <a href="werk.html"><img src="img/portfolio/vanooijen-hero.webp" alt="Van Ooijen" loading="lazy"></a>
+    </div>
+  </div></section>
+
+  <!-- WAAROM -->
+  <section class="blk"><div class="wrap">
+    <div class="head"><span class="eyebrow pin">Waarom OctoWebs</span><h2>Geen risico vooraf. <span class="it">Wel een site die werkt.</span></h2></div>
+    <div class="grid3">
+      <div class="vp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v6c0 5 3.5 8 9 9 5.5-1 9-4 9-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Eerst gratis, dan pas beslissen</h3><p>Je krijgt eerst een gratis concept van je nieuwe website te zien. Bevalt het niet? Dan zit je nergens aan vast.</p></div>
+      <div class="vp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Gemaakt om gevonden te worden</h3><p>We bouwen je site zo op dat Google hem begrijpt, zodat klanten in jouw regio je vinden — niet je concurrent.</p></div>
+      <div class="vp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div><h3>De website is van jou</h3><p>Jouw site, jouw domein, jouw eigendom. Eén vast aanspreekpunt dat met je meedenkt over wat echt klanten oplevert.</p></div>
+    </div>
+  </div></section>
+
+  <!-- STAPPEN -->
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="eyebrow pin">Zo simpel is het</span><h2>In drie stappen naar een site die <span class="it">klanten binnenhaalt.</span></h2></div>
+    <div class="steps">
+      <div class="step"><b class="n">01</b><h3>Gratis concept</h3><p>Je stuurt kort je wensen door. Wij maken een gratis concept van je nieuwe website.</p></div>
+      <div class="step"><b class="n">02</b><h3>Jouw keuze</h3><p>Bevalt het? Dan bouwen we hem af. Zo niet, dan kost het je niets. Jij beslist.</p></div>
+      <div class="step"><b class="n">03</b><h3>Jouw lanceerdag</h3><p>Je weet vooraf precies wanneer je website live staat. Daarna blijven we bereikbaar.</p></div>
+    </div>
+    <div class="ctas" style="margin-top:28px"><a class="btn btn-p lg" href="aanvraag.html">Start met je gratis concept</a><a class="btn btn-w lg" href="gesprek-plannen.html">Liever eerst even bellen?</a></div>
+  </div></section>
+
+  <!-- PORTFOLIO -->
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="eyebrow pin">Klanten &amp; portfolio</span><h2>Een greep uit <span class="it">ons werk.</span></h2></div>
+    <div class="port">
+      <a class="pcard" href="werk.html"><img src="img/portfolio/delivermetransport-hero.webp" alt="DeliverMeTransport" loading="lazy"><div class="pb"><b>DeliverMeTransport</b><span>Transport</span></div></a>
+      <a class="pcard" href="werk.html"><img src="img/portfolio/thessaloniki-hero.webp" alt="Thessaloniki" loading="lazy"><div class="pb"><b>Thessaloniki</b><span>Horeca</span></div></a>
+      <a class="pcard" href="werk.html"><img src="img/portfolio/asautoverhuur-hero.webp" alt="AS Autoverhuur" loading="lazy"><div class="pb"><b>AS Autoverhuur</b><span>Autoverhuur</span></div></a>
+    </div>
+    <div class="ctas" style="margin-top:24px"><a class="btn btn-w" href="werk.html">Bekijk al ons werk →</a></div>
+  </div></section>
+
+  <!-- GROTE CTA -->
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="cta">
+      <span class="eyebrow" style="color:#7fc0ff">Aan de slag</span>
+      <h2 style="margin-top:12px">Klaar voor meer klanten <span class="it">uit je website?</span></h2>
+      <p>Kies wat jou het beste uitkomt. Je aanvraag komt rechtstreeks bij ons binnen en je krijgt binnen één werkdag persoonlijk antwoord.</p>
+      <div class="cta-cards">
+        <div class="cta-card"><h3>Gratis conceptwebsite</h3><p>Vertel kort je wensen. Wij maken een gratis concept — vrijblijvend en zonder verplichting.</p><a class="btn btn-p" href="aanvraag.html">Gratis concept aanvragen</a></div>
+        <div class="cta-card"><h3>Plan een gesprek</h3><p>Liever even sparren? Kies zelf een moment dat jou uitkomt voor een vrijblijvend gesprek.</p><a class="btn btn-w" href="gesprek-plannen.html">Kies een moment</a></div>
+      </div>
+      <div class="cta-foot">
+        <span>Liever direct contact?</span>
+        <a class="tel" href="tel:+31648377004"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 48 37 70 04</a>
+        <a href="https://wa.me/31648377004?text=Hoi%20OctoWebs%21%20Ik%20heb%20interesse%20in%20een%20gratis%20conceptwebsite." target="_blank" rel="noopener">WhatsApp ons</a>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- FAQ -->
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="head center"><span class="eyebrow pin">Vraag het OctoWebs</span><h2>Veelgestelde vragen</h2></div>
+    <div class="faq">
+      <details open><summary>Wat kost een gratis concept?</summary><p>Niets. Je ziet eerst een gratis concept van je nieuwe website. Je stuurt alleen je wensen door en je zit nergens aan vast. Pas als het je bevalt, bouwen we de site af.</p></details>
+      <details><summary>Is de website daarna echt van mij?</summary><p>Ja. Jouw site, jouw domein, jouw eigendom. Je bent niet afhankelijk van ons om online te blijven.</p></details>
+      <details><summary>Hoe snel kan het live staan?</summary><p>We spreken vooraf een vaste lanceerdag af, zodat je precies weet wanneer je website live gaat. Reageren doen we binnen één werkdag.</p></details>
+      <details><summary>Help je ook om gevonden te worden in Google?</summary><p>Zeker. We bouwen je site zo op dat Google hem begrijpt en richten ons op klanten in jouw regio. Zo vinden mensen die zoeken naar wat jij doet, jóu.</p></details>
+    </div>
+    <div class="ctas" style="justify-content:center;margin-top:28px"><a class="btn btn-p lg" href="aanvraag.html">Vraag je gratis concept aan</a></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap fb">
+  <span>OctoWebs — een handelsnaam van Wealth by Ecom · Enschede · KvK 94422192 · btw NL005082554B56</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="voorwaarden.html">Voorwaarden</a> · <a href="./">Huidige website</a></span>
+</div></footer>
+
+<!-- sticky mobiele CTA -->
+<div class="sticky"><a class="btn btn-w" href="gesprek-plannen.html">Plan gesprek</a><a class="btn btn-p" href="aanvraag.html">Gratis concept</a></div>
+
+</body>
+</html>
