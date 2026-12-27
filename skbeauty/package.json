@@ -1,0 +1,18 @@
+{
+  "name": "skbeauty",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Concept-website SK Beauty Studio: make-up, Korean lash lift, brow lamination en waxing met prijzen, resultaten, reviews, nazorg en direct online boeken.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node tools/serve.mjs",
+    "images": "python3 tools/make-images.py",
+    "preview": "node build.mjs && node tools/build-preview.mjs",
+    "test": "node build.mjs && node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.0",
+    "playwright-core": "^1.63.0"
+  }
+}
